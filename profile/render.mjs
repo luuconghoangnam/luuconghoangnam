@@ -420,8 +420,10 @@ async function buildAvatarMatrix(avatarPath) {
         continue;
       }
       const lum = 0.299 * R + 0.587 * G + 0.114 * B;
-      // Bright glowing eyes inside the void face
-      if (lum >= 188 && R >= 210 && G >= 145) {
+      // Bright glowing warm amber-gold eyes strictly inside the hood face void
+      const inEyeZone = r >= Math.floor(gridSize * 0.30) && r <= Math.floor(gridSize * 0.58)
+        && c >= Math.floor(gridSize * 0.36) && c <= Math.floor(gridSize * 0.88);
+      if (inEyeZone && lum >= 188 && R >= 210 && G >= 145 && (R - B) >= 35) {
         row.push('E');
         eyeCount += 1;
         continue;
