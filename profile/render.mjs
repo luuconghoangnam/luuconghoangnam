@@ -420,11 +420,15 @@ async function buildAvatarMatrix(avatarPath) {
         continue;
       }
       const lum = 0.299 * R + 0.587 * G + 0.114 * B;
-      // Bright glowing warm amber-gold eyes strictly inside the hood face void
-      const inEyeZone = r >= Math.floor(gridSize * 0.30) && r <= Math.floor(gridSize * 0.58)
-        && c >= Math.floor(gridSize * 0.36) && c <= Math.floor(gridSize * 0.88);
-      if (inEyeZone && lum >= 188 && R >= 210 && G >= 145 && (R - B) >= 35) {
-        row.push('E');
+      // True original glowing flame eyes strictly inside the hood face void
+      // Classify BEFORE crimson red so orange flame edges (e.g. 166,84,34) stay fiery amber, not red eyebrows!
+      const inEyeZone = r >= Math.floor(gridSize * 0.30) && r <= Math.floor(gridSize * 0.62)
+        && c >= Math.floor(gridSize * 0.36) && c <= Math.floor(gridSize * 0.90);
+      if (inEyeZone && R >= 95 && G >= 55 && R > G && G > B * 1.1 && (R - B) >= 40) {
+        if (lum >= 220) row.push('E4');
+        else if (lum >= 182) row.push('E3');
+        else if (lum >= 122) row.push('E2');
+        else row.push('E1');
         eyeCount += 1;
         continue;
       }
@@ -446,76 +450,6 @@ async function buildAvatarMatrix(avatarPath) {
       else row.push(6);
     }
     grid.push(row);
-  }
-
-  // Normalize & re-center the two glowing eyes cleanly inside the dark hood void
-  // so nearest-neighbor scaling never produces red eyebrows or lopsided eyes
-  let voidRowSum = 0, voidColMin = 999, voidColMax = 0, voidHits = 0;
-  for (let r = Math.floor(gridSize * 0.28); r <= Math.floor(gridSize * 0.62); r++) {
-    let runStart = -1, bestStart = -1, bestLen = 0;
-    for (let c = Math.floor(gridSize * 0.38); c <= Math.floor(gridSize * 0.9); c++) {
-      const cell = grid[r][c];
-      const isDarkOrEye = cell === 1 || cell === 'E';
-      if (isDarkOrEye) {
-        if (runStart < 0) runStart = c;
-        const len = c - runStart + 1;
-        if (len > bestLen) { bestLen = len; bestStart = runStart; }
-      } else {
-        runStart = -1;
-      }
-    }
-    if (bestLen >= 13) {
-      voidRowSum += r;
-      voidHits += 1;
-      if (bestStart < voidColMin) voidColMin = bestStart;
-      if (bestStart + bestLen - 1 > voidColMax) voidColMax = bestStart + bestLen - 1;
-    }
-  }
-  if (voidHits >= 5) {
-    // Clear any fragmented eye pixels / stray orange caps inside the dark void interior
-    const clearTop = Math.floor(gridSize * 0.36);
-    const clearBot = Math.floor(gridSize * 0.56);
-    const clearL = voidColMin + 1;
-    const clearR = voidColMax - 1;
-    for (let r = clearTop; r <= clearBot; r++) {
-      for (let c = clearL; c <= clearR; c++) {
-        if (grid[r][c] !== 0) grid[r][c] = 1;
-      }
-    }
-    // Paint two symmetrical glowing amber-white pill eyes centered on the hood void
-    const eyeCx = Math.round((voidColMin + voidColMax) / 2);
-    const eyeTop = Math.round(voidRowSum / voidHits) - 3;
-    const eyePattern = [
-      'A', 'E', 'A',
-    ];
-    eyeCount = 0;
-    for (const centerCol of [eyeCx - 4, eyeCx + 4]) {
-      for (let dr = 0; dr < 4; dr++) {
-        const rr = eyeTop + dr;
-        if (rr < 0 || rr >= gridSize) continue;
-        if (dr === 0) {
-          grid[rr][centerCol] = 'EA';
-          eyeCount += 1;
-        } else if (dr === 3) {
-          grid[rr][centerCol] = 'EA';
-          eyeCount += 1;
-        } else {
-          for (let dc = -1; dc <= 1; dc++) {
-            const cc = centerCol + dc;
-            if (cc < 0 || cc >= gridSize) continue;
-            grid[rr][cc] = eyePattern[dc + 1] === 'E' ? 'E' : 'EA';
-            eyeCount += 1;
-          }
-        }
-      }
-    }
-    // Symmetrical rounded glowing eye pill (amber halo + bright white core)
-    for (const centerCol of [eyeCx - 4, eyeCx + 4]) {
-      grid[eyeTop][centerCol] = 'EA';
-      grid[eyeTop + 1][centerCol] = 'E';
-      grid[eyeTop + 2][centerCol] = 'E';
-      grid[eyeTop + 3][centerCol] = 'EA';
-    }
   }
   console.log(`Avatar matrix ready: ${meta.width}x${meta.height} -> ${gridSize}x${gridSize} (trimmed ${w}x${h}), red=${redCount}, eyes=${eyeCount}`);
   return { size: gridSize, grid };
@@ -556,8 +490,9 @@ async function renderHeaderCard(config, data, palette, mode, avatarData) {
     ? { R1: '#6E0A14', R2: '#A6101E', R3: '#E11D2E', R4: '#FF5260' }
     : { R1: '#6B0A12', R2: '#A3101D', R3: '#D91424', R4: '#E83847' };
   const monoShades = ['#0B0B0D', '#23232B', '#444450', '#727280', '#B4B4C2', '#F5F5F7'];
-  const eyeFill = isDark ? '#FFF9EC' : '#FFFDF5';
-  const eyeAmber = isDark ? '#FFAE42' : '#F29A24';
+  const flameShades = isDark
+    ? { E1: '#A84814', E2: '#EA8420', E3: '#FFC857', E4: '#FFF6DC' }
+    : { E1: '#9E3E0E', E2: '#DE7818', E3: '#F5B83D', E4: '#FFF8E0' };
 
   const avatarRects = [];
   for (let r = 0; r < gridSize; r++) {
@@ -568,8 +503,8 @@ async function renderHeaderCard(config, data, palette, mode, avatarData) {
       const y = (avatarY0 + r * step).toFixed(1);
       if (raw === 0) {
         avatarRects.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${palette.squares[0]}" opacity="${isDark ? '0.42' : '0.45'}"/>`);
-      } else if (raw === 'E' || raw === 'EA') {
-        avatarRects.push(`<rect class="av-px anim-visible" x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${raw === 'E' ? eyeFill : eyeAmber}" style="animation-delay:${delay}s"/>`);
+      } else if (typeof raw === 'string' && raw.startsWith('E')) {
+        avatarRects.push(`<rect class="av-px anim-visible" x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${flameShades[raw]}" style="animation-delay:${delay}s"/>`);
       } else if (typeof raw === 'string' && raw.startsWith('R')) {
         avatarRects.push(`<rect class="av-px anim-visible" x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${crimsonShades[raw]}" style="animation-delay:${delay}s"/>`);
       } else {
