@@ -1,108 +1,115 @@
-### WELCOME TO MY PAGE 👋👋👋
+<p align="center">
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg" />
+  <img alt="LAMCONG — Game developer building 2D Unity games &amp; cross-platform apps" src="profile/cards/header-light.svg" width="100%" />
+</picture>
+</p>
 
-My name is LamCong.
+<p align="center">
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg" />
+  <img alt="About LAMCONG as git log" src="profile/cards/about-light.svg" width="100%" />
+</picture>
+</p>
 
-Game Developer 💻 | Unity 2D Enthusiast 🎮 | Passionate about creativity and continuous learning 📚
+<p align="center">
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg" />
+  <img alt="Tech stack and tools" src="profile/cards/stack-light.svg" width="100%" />
+</picture>
+</p>
 
----
+<p align="center">
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" />
+  <img alt="GitHub stats towers" src="profile/cards/stats-light.svg" width="49%" />
+</picture>
+  &nbsp;
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" />
+  <img alt="Top languages grid" src="profile/cards/languages-light.svg" width="49%" />
+</picture>
+</p>
 
-## 📫 How to reach me:
+<p align="center">
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg" />
+  <img alt="GitHub contribution calendar and streaks" src="profile/cards/streak-light.svg" width="100%" />
+</picture>
+</p>
 
-[![LinkedIn](https://img.shields.io/badge/-LinkedIn-0077B5?style=flat-square&logo=Linkedin&logoColor=white) LinkedIn](https://www.linkedin.com/in/hoàng-nam-lưu-công-969515248)
-[![GitHub](https://img.shields.io/badge/-GitHub-181717?style=flat-square&logo=github&logoColor=white) GitHub](https://github.com/luuconghoangnam)
-[![YouTube](https://img.shields.io/badge/-YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white) YouTube](https://www.youtube.com/@Coonie-chilling)
----
+<p align="center">
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-heading-light.svg" />
+  <img alt="Pinned projects heading" src="profile/cards/projects-heading-light.svg" width="100%" />
+</picture>
+</p>
 
-![Nam's GitHub stats](https://github-readme-stats-fast.vercel.app/api?username=luuconghoangnam&show_icons=true&theme=swift&hide=contribs,issues)
----
+<p align="center">
+  <a href="https://github.com/luuconghoangnam/game-TheLastRewind"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-1-light.svg" />
+  <img alt="game-TheLastRewind: 2D Unity action game with time-rewind mechanics, boss battles, and combat." src="profile/cards/project-1-light.svg" width="49%" />
+</picture></a>
+  &nbsp;
+  <a href="https://github.com/luuconghoangnam/drops_Release"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-2-light.svg" />
+  <img alt="drops_Release: Cross-platform file transfer app with LAN discovery and global relay." src="profile/cards/project-2-light.svg" width="49%" />
+</picture></a>
+</p>
 
-## 📌 Pinned Projects
-drops_Release
-<!-- <a href="https://github.com/anuraghazra/github-readme-stats">
-  <img align="center" src="https://github-readme-stats.vercel.app/api/pin/?username=anuraghazra&repo=github-readme-stats&theme=buefy" />
-</a> -->
-<a href="https://github.com/luuconghoangnam/drops_Release.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=drops_Release&theme=merko" />
-</a>
-<a href="https://github.com/luuconghoangnam/hckintosh_AMD_MacOS13.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=hckintosh_AMD_MacOS13&theme=merko" />
-</a>
-<a href="https://github.com/luuconghoangnam/pkg-WallpaperExtractor.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=pkg-WallpaperExtractor&theme=merko" />
-</a>
-<a href="https://github.com/luuconghoangnam/game-TheLastRewind">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=game-TheLastRewind&theme=neon" />
-</a>
-<a href="https://github.com/luuconghoangnam/game-FireFly.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=game-FireFly&theme=neon" />
-</a>
-<a href="https://github.com/luuconghoangnam/game-AnimalRushh.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=game-AnimalRush&theme=neon" />
-</a>
-<a href="https://github.com/luuconghoangnam/web-MarkerManagermentSystem.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=web-MarkerManagermentSystem&theme=cobalt" />
-</a>
-<!-- <a href="https://github.com/luuconghoangnam/game-AdventureRabit.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=game-AdventureRabit&theme=cobalt" />
-</a> -->
-<a href="https://github.com/luuconghoangnam/web-AdmissionsManagement.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=web-AdmissionsManagement&theme=cobalt" />
-</a>
-<a href="https://github.com/luuconghoangnam/web-ClinicBookingSystem.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=web-ClinicBookingSystem&theme=cobalt" />
-</a>
-<a href="https://github.com/luuconghoangnam/web-IntroduceSecondName.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=web-IntroduceSecondName&theme=cobalt" />
-</a>
-<a href="https://github.com/luuconghoangnam/app-SmartNote.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=app-SmartNote&theme=merko" />
-</a>
-<a href="https://github.com/luuconghoangnam/app-SimpleCalculator.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=app-SimpleCalculator&theme=merko" />
-</a>
-<a href="https://github.com/luuconghoangnam/app-MedicalExaminationForm.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=app-MedicalExaminationForm&theme=merko" />
-</a>
-<a href="https://github.com/luuconghoangnam/app-TextThemeAnalysis.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=app-TextThemeAnalysis&theme=highcontrast" />
-</a>
-<a href="https://github.com/luuconghoangnam/game-Tetris.git">
-  <img align="center" src="https://github-readme-stats-fast.vercel.app/api/pin/?username=luuconghoangnam&repo=game-Tetriss&theme=neon" />
-</a>
+<p align="center">
+  <a href="https://github.com/luuconghoangnam/pkg-WallpaperExtractor"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-3-light.svg" />
+  <img alt="pkg-WallpaperExtractor: High-performance Wallpaper Engine extractor built with Flutter and .NET Core." src="profile/cards/project-3-light.svg" width="49%" />
+</picture></a>
+  &nbsp;
+  <a href="https://github.com/luuconghoangnam/hckintosh_AMD_MacOS13"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-4-light.svg" />
+  <img alt="hckintosh_AMD_MacOS13: OpenCore EFI for AMD Ryzen 7 5700U running macOS Ventura &amp; Sonoma." src="profile/cards/project-4-light.svg" width="49%" />
+</picture></a>
+</p>
 
----
+<p align="center">
+  <a href="https://github.com/luuconghoangnam"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-1-light.svg" />
+  <img alt="GitHub (@luuconghoangnam)" src="profile/cards/link-1-light.svg" width="23%" />
+</picture></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/ho%C3%A0ng-nam-l%C6%B0u-c%C3%B4ng-969515248"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-2-light.svg" />
+  <img alt="LinkedIn (Luu Cong Hoang Nam)" src="profile/cards/link-2-light.svg" width="23%" />
+</picture></a>
+  &nbsp;
+  <a href="https://www.youtube.com/@Coonie-chilling"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-3-light.svg" />
+  <img alt="YouTube (@Coonie-chilling)" src="profile/cards/link-3-light.svg" width="23%" />
+</picture></a>
+  &nbsp;
+  <a href="https://www.luuconghoangnam.com/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg" />
+  <img alt="Website (luuconghoangnam.com)" src="profile/cards/link-4-light.svg" width="23%" />
+</picture></a>
+</p>
 
-## 🛠️ Skills & Interests
-
-- 🎮 Unity 2D/3D Game Development
-- 🕹 Indie Game Creator & DevGame Enthusiast
-- 🖥️ Backend Developer (PHP, SQL, JavaScript)
-- 🌐 Frontend (HTML, CSS, JavaScript)
-- 📱 Android App Development (Java, Kotlin)
-- 🐍 Python App Development
-- 💡 Sáng tạo ứng dụng, game, web đa nền tảng
-- 🚀 Luôn học hỏi công nghệ mới về phát triển phần mềm, lập trình đa lĩnh vực
-
----
-
-## 🧑‍💻 About Me
-
-- 💻 Đam mê phát triển game, ứng dụng và web
-- 🌟 Yêu thích sáng tạo, thử nghiệm ý tưởng mới
-- 📚 Không ngừng học hỏi và chia sẻ kiến thức
-- 🤝 Luôn sẵn sàng hợp tác phát triển các dự án thú vị
-
----
-
-## ⚡ Fun facts
-
-- Thích thử thách bản thân với các thể loại game/ứng dụng khác nhau
-- Hay tìm hiểu, nghiên cứu các công nghệ mới về lập trình và phát triển phần mềm
-- Luôn đặt chất lượng và trải nghiệm người dùng là ưu tiên hàng đầu
-
----
-
-<!--
-Bạn có thể bổ sung thêm các link, dự án, phần About, Skills... khi cần thiết!
--->
-
+<p align="center">
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg" />
+  <img alt="git push origin main — Everything up-to-date" src="profile/cards/footer-light.svg" width="100%" />
+</picture>
+</p>

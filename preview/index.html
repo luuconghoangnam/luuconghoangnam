@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile Cards Preview — luuconghoangnam</title>
+  <style>
+    :root {
+      --page-bg: #f6f8fa;
+      --surface: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #656d76;
+      --accent: #e1141a;
+    }
+    [data-theme="dark"] {
+      --page-bg: #0d1117;
+      --surface: #0d1117;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #ff5a5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .toolbar h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .toolbar small {
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 6px;
+    }
+    button {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .readme-box {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .readme-inner {
+      max-width: 896px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .row img {
+      display: block;
+      height: auto;
+    }
+    .w-100 { width: 100%; }
+    .w-49 { width: calc(50% - 6px); }
+    .w-23 { width: calc(25% - 9px); }
+    a { text-decoration: none; }
+    .side-by-side {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .pane {
+      padding: 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .pane.light { background: #ffffff; color: #1f2328; }
+    .pane.dark { background: #0d1117; color: #e6edf3; }
+    .pane h2 {
+      margin: 0 0 14px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.7;
+    }
+    .pane .stack { display: flex; flex-direction: column; gap: 10px; }
+    .status {
+      max-width: 960px;
+      margin: 16px auto 0;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    @media (max-width: 900px) {
+      .side-by-side { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+  <div class="toolbar">
+    <div>
+      <h1>GitHub Profile README Preview — <code>luuconghoangnam</code></h1>
+      <small>Rendered at GitHub README width (896px). Cards loop every 12s using pure SVG + CSS keyframes.</small>
+    </div>
+    <div class="btn-group">
+      <button id="btn-light">Light</button>
+      <button id="btn-dark" class="active">Dark</button>
+      <button id="btn-both">Side by Side</button>
+    </div>
+  </div>
+
+  <div id="mount"></div>
+  <div class="status" id="status"></div>
+
+  <script>
+    const PROJECT_LINKS = [
+      'https://github.com/luuconghoangnam/game-TheLastRewind',
+      'https://github.com/luuconghoangnam/drops_Release',
+      'https://github.com/luuconghoangnam/pkg-WallpaperExtractor',
+      'https://github.com/luuconghoangnam/hckintosh_AMD_MacOS13',
+    ];
+    const SOCIAL_LINKS = [
+      'https://github.com/luuconghoangnam',
+      'https://www.linkedin.com/in/ho%C3%A0ng-nam-l%C6%B0u-c%C3%B4ng-969515248',
+      'https://www.youtube.com/@Coonie-chilling',
+      'https://www.luuconghoangnam.com/',
+    ];
+
+    function buildStackHtml(mode) {
+      const card = (name) => `/profile/cards/${name}-${mode}.svg`;
+      return `
+        <div class="row"><img class="w-100" src="${card('header')}" alt="Header" /></div>
+        <div class="row"><img class="w-100" src="${card('about')}" alt="About" /></div>
+        <div class="row"><img class="w-100" src="${card('stack')}" alt="Stack" /></div>
+        <div class="row">
+          <img class="w-49" src="${card('stats')}" alt="Stats" />
+          <img class="w-49" src="${card('languages')}" alt="Languages" />
+        </div>
+        <div class="row"><img class="w-100" src="${card('streak')}" alt="Streak" /></div>
+        <div class="row"><img class="w-100" src="${card('projects-heading')}" alt="Projects Heading" /></div>
+        <div class="row">
+          <a class="w-49" href="${PROJECT_LINKS[0]}" target="_blank"><img class="w-100" src="${card('project-1')}" alt="Project 1" /></a>
+          <a class="w-49" href="${PROJECT_LINKS[1]}" target="_blank"><img class="w-100" src="${card('project-2')}" alt="Project 2" /></a>
+        </div>
+        <div class="row">
+          <a class="w-49" href="${PROJECT_LINKS[2]}" target="_blank"><img class="w-100" src="${card('project-3')}" alt="Project 3" /></a>
+          <a class="w-49" href="${PROJECT_LINKS[3]}" target="_blank"><img class="w-100" src="${card('project-4')}" alt="Project 4" /></a>
+        </div>
+        <div class="row">
+          ${SOCIAL_LINKS.map((u, i) => `<a class="w-23" href="${u}" target="_blank"><img class="w-100" src="${card('link-' + (i + 1))}" alt="Link ${i + 1}" /></a>`).join('')}
+        </div>
+        <div class="row"><img class="w-100" src="${card('footer')}" alt="Footer" /></div>
+      `;
+    }
+
+    function setView(view) {
+      document.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+      document.getElementById('btn-' + view).classList.add('active');
+      const mount = document.getElementById('mount');
+      if (view === 'both') {
+        document.body.setAttribute('data-theme', 'dark');
+        mount.innerHTML = `
+          <div class="side-by-side">
+            <div class="pane light"><h2>Light mode</h2><div class="stack">${buildStackHtml('light')}</div></div>
+            <div class="pane dark"><h2>Dark mode</h2><div class="stack">${buildStackHtml('dark')}</div></div>
+          </div>`;
+      } else {
+        document.body.setAttribute('data-theme', view);
+        mount.innerHTML = `<div class="readme-box"><div class="readme-inner">${buildStackHtml(view)}</div></div>`;
+      }
+      document.getElementById('status').textContent = `Showing ${view === 'both' ? 'Light & Dark side by side' : view + ' mode'} · 32 SVG cards (16 light + 16 dark)`;
+    }
+
+    document.getElementById('btn-light').addEventListener('click', () => setView('light'));
+    document.getElementById('btn-dark').addEventListener('click', () => setView('dark'));
+    document.getElementById('btn-both').addEventListener('click', () => setView('both'));
+    setView('dark');
+  </script>
+</body>
+</html>
