@@ -3,31 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GitHub Profile Cards Preview — luuconghoangnam</title>
+  <title>GitHub Profile README Preview — GONIE (luuconghoangnam)</title>
   <style>
     :root {
       --page-bg: #f7f7f5;
       --surface: #ffffff;
-      --border: #d8d8d2;
+      --recess: #e4e4de;
+      --border: #18181d;
       --text: #0b0b0d;
       --muted: #62626c;
       --accent: #d91424;
     }
     [data-theme="dark"] {
       --page-bg: #09090b;
-      --surface: #09090b;
-      --border: #232329;
+      --surface: #0e0e12;
+      --recess: #040406;
+      --border: #3d3d47;
       --text: #f5f5f7;
       --muted: #8b8b96;
       --accent: #e11d2e;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; border-radius: 0 !important; }
     body {
       margin: 0;
       padding: 24px 16px 64px;
       background: var(--page-bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     .toolbar {
       max-width: 960px;
@@ -41,39 +43,39 @@
     .toolbar h1 {
       margin: 0;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
     }
     .toolbar small {
       color: var(--muted);
       display: block;
-      margin-top: 2px;
+      margin-top: 4px;
+      font-size: 11.5px;
     }
-    .btn-group {
-      display: flex;
-      gap: 6px;
-    }
+    .btn-group { display: flex; gap: 8px; }
     button {
-      padding: 6px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border: 2px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: 3px 3px 0 var(--recess);
     }
     button.active {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff;
+      box-shadow: 3px 3px 0 var(--border);
     }
     .readme-box {
       max-width: 960px;
       margin: 0 auto;
       padding: 32px;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      border: 2.5px solid var(--border);
+      box-shadow: 6px 6px 0 var(--recess);
     }
     .readme-inner {
       max-width: 896px;
@@ -88,14 +90,36 @@
       gap: 12px;
       width: 100%;
     }
-    .row img {
-      display: block;
-      height: auto;
-    }
+    .row img { display: block; height: auto; }
     .w-100 { width: 100%; }
     .w-49 { width: calc(50% - 6px); }
     .w-23 { width: calc(25% - 9px); }
-    a { text-decoration: none; }
+    a { text-decoration: none; color: var(--accent); font-weight: 700; }
+    details { width: 100%; }
+    summary { list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    .archive-panel {
+      margin-top: 10px;
+      padding: 16px;
+      border: 2px solid var(--border);
+      background: var(--page-bg);
+    }
+    .archive-panel table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .archive-panel th, .archive-panel td {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .archive-panel th { background: var(--surface); }
+    .archive-cta {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+    }
     .side-by-side {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -105,23 +129,23 @@
     }
     .pane {
       padding: 20px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border: 2.5px solid var(--border);
+      box-shadow: 5px 5px 0 var(--recess);
     }
     .pane.light { background: #f7f7f5; color: #0b0b0d; }
     .pane.dark { background: #09090b; color: #f5f5f7; }
     .pane h2 {
       margin: 0 0 14px;
-      font-size: 13px;
+      font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      opacity: 0.7;
+      letter-spacing: 0.08em;
+      opacity: 0.75;
     }
     .pane .stack { display: flex; flex-direction: column; gap: 10px; }
     .status {
       max-width: 960px;
-      margin: 16px auto 0;
-      font-size: 12px;
+      margin: 18px auto 0;
+      font-size: 11.5px;
       color: var(--muted);
       text-align: center;
     }
@@ -133,13 +157,13 @@
 <body data-theme="dark">
   <div class="toolbar">
     <div>
-      <h1>GitHub Profile README Preview — <code>luuconghoangnam</code></h1>
-      <small>Rendered at GitHub README width (896px). Cards loop every 12s using pure SVG + CSS keyframes.</small>
+      <h1>GONIE // GitHub Profile README Preview — <code>luuconghoangnam</code></h1>
+      <small>Sharp brutalist pixel arcade (rx=0) · AmberDelver avatar · GitHub README width (896px) · Click Action bar &amp; Secret Archive!</small>
     </div>
     <div class="btn-group">
-      <button id="btn-light">Light</button>
-      <button id="btn-dark" class="active">Dark</button>
-      <button id="btn-both">Side by Side</button>
+      <button id="btn-light">LIGHT</button>
+      <button id="btn-dark" class="active">DARK</button>
+      <button id="btn-both">SIDE BY SIDE</button>
     </div>
   </div>
 
@@ -147,6 +171,12 @@
   <div class="status" id="status"></div>
 
   <script>
+    const ACTION_LINKS = [
+      'https://wsoserious.dev',
+      'https://github.com/luuconghoangnam/luuconghoangnam',
+      'https://github.com/luuconghoangnam/luuconghoangnam/issues/new?title=Quest+for+GONIE&body=Hey+GONIE!+',
+      'https://github.com/luuconghoangnam?tab=repositories',
+    ];
     const PROJECT_LINKS = [
       'https://github.com/luuconghoangnam/game-TheLastRewind',
       'https://github.com/luuconghoangnam/drops_Release',
@@ -159,12 +189,24 @@
       'https://www.youtube.com/@Coonie-chilling',
       'https://wsoserious.dev',
     ];
+    const ARCHIVE_ROWS = [
+      ['game-AnimalRush', 'https://github.com/luuconghoangnam/game-AnimalRush', 'Unity 2D', 'Endless runner with unlockable animals, coins & special abilities.'],
+      ['game-FireFly', 'https://github.com/luuconghoangnam/game-FireFly', 'Unity 2D', 'Vertical scrolling space shooter built with C# & Unity.'],
+      ['game-Tetris', 'https://github.com/luuconghoangnam/game-Tetris', 'Unity 2D', 'Classic block-stacker rebuilt with smooth FX & dynamic sound.'],
+      ['app-SmartNote', 'https://github.com/luuconghoangnam/app-SmartNote', 'Android / Java', 'Task tracker & smart note organizer for mobile.'],
+      ['app-TextThemeAnalysis', 'https://github.com/luuconghoangnam/app-TextThemeAnalysis', 'Python / NLP', 'Topic modeling using BOW/TF-IDF with LDA & NMF.'],
+      ['web-ClinicBookingSystem', 'https://github.com/luuconghoangnam/web-ClinicBookingSystem', 'PHP / MySQL', 'Clinic appointment scheduling with doctor portals & QR codes.'],
+    ];
 
     function buildStackHtml(mode) {
       const bust = Date.now();
       const card = (name) => `/profile/cards/${name}-${mode}.svg?t=${bust}`;
+      const rows = ARCHIVE_ROWS.map(([n, u, t, d]) => `<tr><td><a href="${u}" target="_blank">${n}</a></td><td>${t}</td><td>${d}</td></tr>`).join('');
       return `
         <div class="row"><img class="w-100" src="${card('header')}" alt="Header" /></div>
+        <div class="row">
+          ${ACTION_LINKS.map((u, i) => `<a class="w-23" href="${u}" target="_blank"><img class="w-100" src="${card('action-' + (i + 1))}" alt="Action ${i + 1}" /></a>`).join('')}
+        </div>
         <div class="row"><img class="w-100" src="${card('scene-runner')}" alt="Stage 01 Runner Scene" /></div>
         <div class="row"><img class="w-100" src="${card('about')}" alt="About" /></div>
         <div class="row"><img class="w-100" src="${card('stack')}" alt="Stack" /></div>
@@ -186,6 +228,19 @@
         <div class="row">
           ${SOCIAL_LINKS.map((u, i) => `<a class="w-23" href="${u}" target="_blank"><img class="w-100" src="${card('link-' + (i + 1))}" alt="Link ${i + 1}" /></a>`).join('')}
         </div>
+        <details>
+          <summary><img class="w-100" src="${card('drawer-toggle')}" alt="Expand Secret Archive" /></summary>
+          <div class="archive-panel">
+            <table>
+              <thead><tr><th>Cartridge</th><th>Stack</th><th>Description</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+            <div class="archive-cta">
+              <a href="${ACTION_LINKS[2]}" target="_blank">[ ! ] OPEN A QUEST (NEW ISSUE)</a> &nbsp;·&nbsp;
+              <a href="https://wsoserious.dev" target="_blank">[ &gt; ] VISIT WSOSERIOUS.DEV</a>
+            </div>
+          </div>
+        </details>
         <div class="row"><img class="w-100" src="${card('footer')}" alt="Footer" /></div>
       `;
     }
@@ -205,7 +260,7 @@
         document.body.setAttribute('data-theme', view);
         mount.innerHTML = `<div class="readme-box"><div class="readme-inner">${buildStackHtml(view)}</div></div>`;
       }
-      document.getElementById('status').textContent = `Showing ${view === 'both' ? 'Light & Dark side by side' : view + ' mode'} · 36 SVG cards (18 light + 18 dark)`;
+      document.getElementById('status').textContent = `Showing ${view === 'both' ? 'Light & Dark side by side' : view + ' mode'} · 46 SVG cards (23 light + 23 dark)`;
     }
 
     document.getElementById('btn-light').addEventListener('click', () => setView('light'));

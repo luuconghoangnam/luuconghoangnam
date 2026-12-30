@@ -3,7 +3,7 @@
   "shortName": "GONIE",
   "role": "Game developer building 2D Unity games & cross-platform apps",
   "location": "Vietnam",
-  "avatar": "profile/avatar.jpg",
+  "avatar": "profile/avatar.png",
   "about": [
     {
       "message": "feat: cross-platform tools & OpenCore EFI tuning",
@@ -98,6 +98,71 @@
       "handle": "wsoserious.dev",
       "url": "https://wsoserious.dev",
       "icon": "globe"
+    }
+  ],
+  "actions": [
+    {
+      "key": ">",
+      "tag": "PLAY",
+      "label": "wsoserious.dev",
+      "url": "https://wsoserious.dev",
+      "accent": true
+    },
+    {
+      "key": "*",
+      "tag": "STAR",
+      "label": "Star Profile",
+      "url": "https://github.com/luuconghoangnam/luuconghoangnam"
+    },
+    {
+      "key": "!",
+      "tag": "QUEST",
+      "label": "Send a Quest",
+      "url": "https://github.com/luuconghoangnam/luuconghoangnam/issues/new?title=Quest+for+GONIE&body=Hey+GONIE!+"
+    },
+    {
+      "key": "#",
+      "tag": "REPOS",
+      "label": "All 24+ Builds",
+      "url": "https://github.com/luuconghoangnam?tab=repositories"
+    }
+  ],
+  "archive": [
+    {
+      "name": "game-AnimalRush",
+      "url": "https://github.com/luuconghoangnam/game-AnimalRush",
+      "type": "Unity 2D",
+      "description": "Endless runner with unlockable animals, coins & special abilities."
+    },
+    {
+      "name": "game-FireFly",
+      "url": "https://github.com/luuconghoangnam/game-FireFly",
+      "type": "Unity 2D",
+      "description": "Vertical scrolling space shooter built with C# & Unity."
+    },
+    {
+      "name": "game-Tetris",
+      "url": "https://github.com/luuconghoangnam/game-Tetris",
+      "type": "Unity 2D",
+      "description": "Classic block-stacker rebuilt with smooth FX & dynamic sound."
+    },
+    {
+      "name": "app-SmartNote",
+      "url": "https://github.com/luuconghoangnam/app-SmartNote",
+      "type": "Android / Java",
+      "description": "Task tracker & smart note organizer for mobile."
+    },
+    {
+      "name": "app-TextThemeAnalysis",
+      "url": "https://github.com/luuconghoangnam/app-TextThemeAnalysis",
+      "type": "Python / NLP",
+      "description": "Topic modeling using BOW/TF-IDF with LDA & NMF."
+    },
+    {
+      "name": "web-ClinicBookingSystem",
+      "url": "https://github.com/luuconghoangnam/web-ClinicBookingSystem",
+      "type": "PHP / MySQL",
+      "description": "Clinic appointment scheduling with doctor portals & QR codes."
     }
   ],
   "theme": {

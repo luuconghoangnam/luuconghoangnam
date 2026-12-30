@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="62" viewBox="0 0 1280 62" role="img" aria-label="Expand Secret Game Archive">
+  <title>Expand Secret Game Archive</title>
+  <defs>
+    <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect x="9" y="9" width="2" height="2" fill="#232329" opacity="0.55"/>
+    </pattern>
+    <pattern id="crtScanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#000000" opacity="0.11"/>
+    </pattern>
+    <linearGradient id="cardDepthGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#18181D"/>
+      <stop offset="18%" stop-color="#09090B"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+    <linearGradient id="keyTopGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#18181D"/>
+      <stop offset="100%" stop-color="#111114"/>
+    </linearGradient>
+    <linearGradient id="recessGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="2" y="2" width="1272" height="54"/>
+    </clipPath>
+    
+  </defs>
+  <style>
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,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) format('woff2');}
+    text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .card-bg { fill: url(#cardDepthGrad); stroke: #3D3D47; stroke-width: 2.6; }
+    .fg { fill: #F5F5F7; }
+    .muted { fill: #8B8B96; }
+    .accent { fill: #E11D2E; }
+    
+    .dr-pip { animation: drBlink 1.8s steps(2, start) infinite; }
+    @keyframes drBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.25; } }
+    .dr-arr { animation: drBounce 2s ease-in-out infinite; }
+    @keyframes drBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
+  
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .anim-visible { opacity: 1 !important; transform: none !important; }
+      .transient-fx { opacity: 0 !important; }
+      .branch-line { stroke-dashoffset: 0 !important; }
+      .branch-spur { stroke-dashoffset: 0 !important; }
+    }
+  </style>
+  <rect x="5" y="5" width="1274" height="56" fill="#050507" stroke="#232329" stroke-width="1"/>
+  <rect class="card-bg" x="1.5" y="1.5" width="1274" height="56"/>
+  <line x1="3" y1="3.2" x2="1274" y2="3.2" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="square"/>
+  <rect x="2" y="2" width="1272" height="54" fill="url(#dotGrid)" clip-path="url(#cardClip)"/>
+  <g fill="none" stroke="#3D3D47" stroke-width="1.5" stroke-linecap="square">
+    <path d="M12 24 V12 H24"/>
+    <path d="M1252 12 H1264 V24"/>
+    <path d="M12 34 V46 H24"/>
+    <path d="M1252 46 H1264 V34"/>
+  </g>
+  
+  <g>
+    <rect x="0" y="0" width="9" height="9" fill="#3D3D47"/>
+    <rect x="1267" y="0" width="9" height="9" fill="#3D3D47"/>
+    <rect x="0" y="49" width="9" height="9" fill="#3D3D47"/>
+    <rect x="1267" y="49" width="9" height="9" fill="#3D3D47"/>
+    <rect x="20" y="0" width="18" height="4" fill="#3D3D47"/><rect x="42" y="0" width="8" height="4" fill="#3D3D47"/>
+  </g>
+  
+    <rect class="dr-pip" x="28" y="25" width="8" height="8" fill="#E11D2E"/>
+    <text x="46" y="34" font-size="13.5" font-weight="700" class="fg">[ + ] SECRET ARCHIVE // MORE GAMES &amp; INTERACTIVE QUESTS</text>
+    <rect x="1060" y="17" width="186" height="24" fill="#111114" stroke="#3D3D47" stroke-width="1.6"/>
+    <text x="1142" y="33" text-anchor="middle" font-size="11" font-weight="700" class="muted">CLICK TO EXPAND</text>
+    <polygon class="dr-arr" points="1224,25 1236,25 1230,33" fill="#E11D2E"/>
+  
+</svg>
