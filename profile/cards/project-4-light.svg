@@ -5,8 +5,24 @@
     <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
       <rect x="9" y="9" width="1.5" height="1.5" rx="0.5" fill="#D8D8D2" opacity="0.55"/>
     </pattern>
+    <pattern id="crtScanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#18181D" opacity="0.045"/>
+    </pattern>
+    <linearGradient id="cardDepthGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="18%" stop-color="#F7F7F5"/>
+      <stop offset="100%" stop-color="#E4E4DE"/>
+    </linearGradient>
+    <linearGradient id="keyTopGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFEFEC"/>
+    </linearGradient>
+    <linearGradient id="recessGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E4E4DE"/>
+      <stop offset="100%" stop-color="#F7F7F5"/>
+    </linearGradient>
     <clipPath id="cardClip">
-      <rect x="1.5" y="1.5" width="627" height="207" rx="12.5"/>
+      <rect x="1.5" y="1.5" width="627" height="205" rx="12.5"/>
     </clipPath>
     
     <linearGradient id="projSheenGrad" x1="0" y1="0" x2="1" y2="0">
@@ -19,7 +35,7 @@
   <style>
     @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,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) format('woff2');}
     text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .card-bg { fill: #F7F7F5; stroke: #D8D8D2; stroke-width: 1.5; }
+    .card-bg { fill: url(#cardDepthGrad); stroke: #D8D8D2; stroke-width: 1.5; }
     .fg { fill: #0B0B0D; }
     .muted { fill: #62626C; }
     .accent { fill: #D91424; }
@@ -70,34 +86,47 @@
       .branch-spur { stroke-dashoffset: 0 !important; }
     }
   </style>
-  <rect class="card-bg" x="1" y="1" width="628" height="208" rx="14"/>
-  <rect x="1.5" y="1.5" width="627" height="207" fill="url(#dotGrid)" clip-path="url(#cardClip)"/>
+  <rect x="1" y="3" width="628" height="206" rx="14" fill="#E4E4DE" stroke="#D8D8D2" stroke-width="1"/>
+  <rect class="card-bg" x="1" y="1" width="628" height="206" rx="14"/>
+  <line x1="16" y1="2.2" x2="614" y2="2.2" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1" stroke-linecap="round"/>
+  <rect x="1.5" y="1.5" width="627" height="205" fill="url(#dotGrid)" clip-path="url(#cardClip)"/>
   <g fill="none" stroke="#18181D" stroke-width="1.5" stroke-linecap="square">
     <path d="M12 24 V12 H24"/>
     <path d="M606 12 H618 V24"/>
     <path d="M12 186 V198 H24"/>
     <path d="M606 198 H618 V186"/>
   </g>
+  <g><circle cx="26" cy="26" r="3.4" fill="#E4E4DE" stroke="#9C9C94" stroke-opacity="0.28" stroke-width="0.9"/><path d="M23.7 28.1 A3.1 3.1 0 0 0 28.3 23.9" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.8"/><line x1="24.5" y1="26" x2="27.5" y2="26" stroke="#18181D" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/><circle cx="604" cy="26" r="3.4" fill="#E4E4DE" stroke="#9C9C94" stroke-opacity="0.28" stroke-width="0.9"/><path d="M601.7 28.1 A3.1 3.1 0 0 0 606.3 23.9" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.8"/><line x1="602.5" y1="26" x2="605.5" y2="26" stroke="#18181D" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/><circle cx="26" cy="184" r="3.4" fill="#E4E4DE" stroke="#9C9C94" stroke-opacity="0.28" stroke-width="0.9"/><path d="M23.7 186.1 A3.1 3.1 0 0 0 28.3 181.9" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.8"/><line x1="24.5" y1="184" x2="27.5" y2="184" stroke="#18181D" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/><circle cx="604" cy="184" r="3.4" fill="#E4E4DE" stroke="#9C9C94" stroke-opacity="0.28" stroke-width="0.9"/><path d="M601.7 186.1 A3.1 3.1 0 0 0 606.3 181.9" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.8"/><line x1="602.5" y1="184" x2="605.5" y2="184" stroke="#18181D" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/></g>
   
     <g clip-path="url(#cardClip)">
       <rect class="card-sheen transient-fx" opacity="0" x="0" y="-10" width="90" height="230" fill="url(#projSheenGrad)" style="animation-delay:2.40s"/>
     </g>
-    <rect x="32" y="21" width="66" height="20" rx="4" fill="#EFEFEC" stroke="#D8D8D2" stroke-width="1"/>
+    <rect x="32" y="21" width="66" height="20" rx="4" fill="url(#keyTopGrad)" stroke="#D8D8D2" stroke-width="1"/>
     <text x="65" y="34.5" text-anchor="middle" font-size="9.5" font-weight="700" class="muted">CART_04</text>
     <rect class="pj-eq anim-visible" x="108" y="27" width="9" height="9" rx="2" fill="#C6C6C0" style="animation-delay:0.75s"/><rect class="pj-eq anim-visible" x="121" y="27" width="9" height="9" rx="2" fill="#8C8C96" style="animation-delay:0.97s"/><rect class="pj-eq anim-visible" x="134" y="27" width="9" height="9" rx="2" fill="#3E3E47" style="animation-delay:1.19s"/>
     <rect class="pj-pip anim-visible" x="147" y="27" width="9" height="9" rx="2" fill="#D91424" style="animation-delay:1.05s"/>
 
-    <g fill="#18181D" opacity="0.7">
-      <rect x="552" y="27" width="18" height="2" rx="1"/>
-      <rect x="552" y="32" width="18" height="2" rx="1"/>
-      <rect x="552" y="37" width="18" height="2" rx="1"/>
+    <!-- Carved debossed cartridge grip grooves -->
+    <g>
+      <line x1="550" y1="27" x2="570" y2="27" stroke="#E4E4DE" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="550" y1="28.3" x2="570" y2="28.3" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="550" y1="32" x2="570" y2="32" stroke="#E4E4DE" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="550" y1="33.3" x2="570" y2="33.3" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.7" stroke-linecap="round"/>
+      <line x1="550" y1="37" x2="570" y2="37" stroke="#E4E4DE" stroke-width="1.6" stroke-linecap="round"/>
+      <line x1="550" y1="38.3" x2="570" y2="38.3" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="0.7" stroke-linecap="round"/>
     </g>
     <text class="pj-arrow muted" x="598" y="38" text-anchor="end" font-size="14" font-weight="700">↗</text>
 
-    <line x1="32" y1="52" x2="598" y2="52" stroke="#D8D8D2" stroke-width="1"/>
-    <text x="32" y="80" font-size="19" font-weight="700" class="fg">hckintosh_AMD_MacOS13</text>
-    <text x="32" y="108" font-size="13.5" class="muted">OpenCore EFI for AMD Ryzen 7 5700U running macOS Ventura</text>
-    <text x="32" y="128" font-size="13.5" class="muted">&amp; Sonoma.</text>
+    <!-- Recessed cartridge sticker label bay -->
+    <g>
+    <rect x="24" y="54" width="582" height="86" rx="8" fill="url(#recessGrad)" stroke="#D8D8D2" stroke-width="1"/>
+    
+    <path d="M32 54.8 H598 M24.8 62 V132" fill="none" stroke="#9C9C94" stroke-width="1.2" stroke-opacity="0.32" stroke-linecap="round"/>
+    <path d="M32 139.4 H598 M605.4 62 V132" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.78" stroke-linecap="round"/>
+  </g>
+    <text x="36" y="81" font-size="19" font-weight="700" class="fg">hckintosh_AMD_MacOS13</text>
+    <text x="36" y="107" font-size="13.5" class="muted">OpenCore EFI for AMD Ryzen 7 5700U running macOS Ventura</text>
+    <text x="36" y="127" font-size="13.5" class="muted">&amp; Sonoma.</text>
     <g class="tg anim-visible" style="animation-delay:0.20s">
         <rect x="32" y="150" width="84" height="24" rx="5" fill="#EFEFEC" stroke="#D8D8D2" stroke-width="1"/>
         <text x="74" y="166" text-anchor="middle" font-size="11" font-weight="700" class="muted">OpenCore</text>

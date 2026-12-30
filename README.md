@@ -115,10 +115,10 @@
   <img alt="YouTube (@Coonie-chilling)" src="profile/cards/link-3-light.svg" width="23%" />
 </picture></a>
   &nbsp;
-  <a href="https://www.luuconghoangnam.com/"><picture>
+  <a href="https://wsoserious.dev"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/link-4-light.svg" />
-  <img alt="Website (luuconghoangnam.com)" src="profile/cards/link-4-light.svg" width="23%" />
+  <img alt="Website (wsoserious.dev)" src="profile/cards/link-4-light.svg" width="23%" />
 </picture></a>
 </p>
 

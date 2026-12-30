@@ -95,8 +95,8 @@
     },
     {
       "label": "Website",
-      "handle": "luuconghoangnam.com",
-      "url": "https://www.luuconghoangnam.com/",
+      "handle": "wsoserious.dev",
+      "url": "https://wsoserious.dev",
       "icon": "globe"
     }
   ],
@@ -104,6 +104,9 @@
     "light": {
       "bg": "#F7F7F5",
       "surface": "#EFEFEC",
+      "recess": "#E4E4DE",
+      "elevated": "#FFFFFF",
+      "rimLight": "#FFFFFF",
       "border": "#D8D8D2",
       "borderStrong": "#18181D",
       "text": "#0B0B0D",
@@ -116,6 +119,9 @@
     "dark": {
       "bg": "#09090B",
       "surface": "#111114",
+      "recess": "#050507",
+      "elevated": "#18181D",
+      "rimLight": "#FFFFFF",
       "border": "#232329",
       "borderStrong": "#3D3D47",
       "text": "#F5F5F7",

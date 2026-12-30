@@ -5,15 +5,31 @@
     <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
       <rect x="9" y="9" width="1.5" height="1.5" rx="0.5" fill="#D8D8D2" opacity="0.55"/>
     </pattern>
+    <pattern id="crtScanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="#18181D" opacity="0.045"/>
+    </pattern>
+    <linearGradient id="cardDepthGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="18%" stop-color="#F7F7F5"/>
+      <stop offset="100%" stop-color="#E4E4DE"/>
+    </linearGradient>
+    <linearGradient id="keyTopGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#EFEFEC"/>
+    </linearGradient>
+    <linearGradient id="recessGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E4E4DE"/>
+      <stop offset="100%" stop-color="#F7F7F5"/>
+    </linearGradient>
     <clipPath id="cardClip">
-      <rect x="1.5" y="1.5" width="293" height="109" rx="12.5"/>
+      <rect x="1.5" y="1.5" width="293" height="107" rx="12.5"/>
     </clipPath>
     
   </defs>
   <style>
     @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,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) format('woff2');}
     text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .card-bg { fill: #F7F7F5; stroke: #D8D8D2; stroke-width: 1.5; }
+    .card-bg { fill: url(#cardDepthGrad); stroke: #D8D8D2; stroke-width: 1.5; }
     .fg { fill: #0B0B0D; }
     .muted { fill: #62626C; }
     .accent { fill: #D91424; }
@@ -28,6 +44,11 @@
       0%, 16%, 42%, 100% { transform: translateY(0); }
       22%, 34% { transform: translateY(1.8px); }
     }
+    .portal-ring { animation: pRing 2.6s ease-out infinite; }
+    @keyframes pRing {
+      0% { transform: scale(1); opacity: 0.75; }
+      75%, 100% { transform: scale(1.22); opacity: 0; }
+    }
   
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -40,8 +61,10 @@
       .branch-spur { stroke-dashoffset: 0 !important; }
     }
   </style>
-  <rect class="card-bg" x="1" y="1" width="294" height="110" rx="14"/>
-  <rect x="1.5" y="1.5" width="293" height="109" fill="url(#dotGrid)" clip-path="url(#cardClip)"/>
+  <rect x="1" y="3" width="294" height="108" rx="14" fill="#E4E4DE" stroke="#D8D8D2" stroke-width="1"/>
+  <rect class="card-bg" x="1" y="1" width="294" height="108" rx="14"/>
+  <line x1="16" y1="2.2" x2="280" y2="2.2" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="1" stroke-linecap="round"/>
+  <rect x="1.5" y="1.5" width="293" height="107" fill="url(#dotGrid)" clip-path="url(#cardClip)"/>
   <g fill="none" stroke="#18181D" stroke-width="1.5" stroke-linecap="square">
     <path d="M12 24 V12 H24"/>
     <path d="M272 12 H284 V24"/>
@@ -49,17 +72,25 @@
     <path d="M272 100 H284 V88"/>
   </g>
   
-    <!-- Keycap bevel plate -->
-    <rect x="10" y="13" width="276" height="90" rx="10" fill="#D8D8D2"/>
+  
+    <!-- Sculpted keycap base wall -->
+    <rect x="10" y="13" width="276" height="90" rx="10" fill="#E4E4DE" stroke="#D8D8D2" stroke-width="1"/>
     <g class="lk-cap anim-visible" style="animation-delay:0.00s">
-      <rect x="10" y="9" width="276" height="90" rx="10" fill="#EFEFEC" stroke="#18181D" stroke-width="1"/>
+      <rect x="10" y="9" width="276" height="90" rx="10" fill="url(#keyTopGrad)" stroke="#18181D" stroke-width="1"/>
+      <line x1="20" y1="10" x2="276" y2="10" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="0.9"/>
 
-      <!-- Icon socket -->
-      <rect x="24" y="30" width="44" height="48" rx="8" fill="#F7F7F5" stroke="#D8D8D2" stroke-width="1"/>
+      <!-- Recessed icon socket -->
+      
+      <g>
+    <rect x="24" y="30" width="44" height="48" rx="8" fill="url(#recessGrad)" stroke="#D8D8D2" stroke-width="1"/>
+    
+    <path d="M32 30.8 H60 M24.8 38 V70" fill="none" stroke="#9C9C94" stroke-width="1.2" stroke-opacity="0.32" stroke-linecap="round"/>
+    <path d="M32 77.4 H60 M67.4 38 V70" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.78" stroke-linecap="round"/>
+  </g>
       <g transform="translate(34, 42) scale(1.0000)"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="#0B0B0D"/></g>
 
       <text x="82" y="49" font-size="16.5" font-weight="700" class="fg">GitHub</text>
-      <text x="82" y="69" font-size="11.5" class="muted">@luuconghoangnam</text>
+      <text x="82" y="69" font-size="11.5" font-weight="400" fill="#62626C">@luuconghoangnam</text>
 
       <!-- Arcade button tag + signal-red sequential LED -->
       <text x="260" y="28.5" text-anchor="end" font-size="9.5" font-weight="700" class="muted">[A]</text>
