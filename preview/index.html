@@ -165,6 +165,7 @@
       const card = (name) => `/profile/cards/${name}-${mode}.svg?t=${bust}`;
       return `
         <div class="row"><img class="w-100" src="${card('header')}" alt="Header" /></div>
+        <div class="row"><img class="w-100" src="${card('scene-runner')}" alt="Stage 01 Runner Scene" /></div>
         <div class="row"><img class="w-100" src="${card('about')}" alt="About" /></div>
         <div class="row"><img class="w-100" src="${card('stack')}" alt="Stack" /></div>
         <div class="row">
@@ -172,6 +173,7 @@
           <img class="w-49" src="${card('languages')}" alt="Languages" />
         </div>
         <div class="row"><img class="w-100" src="${card('streak')}" alt="Streak" /></div>
+        <div class="row"><img class="w-100" src="${card('scene-boss')}" alt="Stage 02 Boss Fight Scene" /></div>
         <div class="row"><img class="w-100" src="${card('projects-heading')}" alt="Projects Heading" /></div>
         <div class="row">
           <a class="w-49" href="${PROJECT_LINKS[0]}" target="_blank"><img class="w-100" src="${card('project-1')}" alt="Project 1" /></a>
@@ -203,7 +205,7 @@
         document.body.setAttribute('data-theme', view);
         mount.innerHTML = `<div class="readme-box"><div class="readme-inner">${buildStackHtml(view)}</div></div>`;
       }
-      document.getElementById('status').textContent = `Showing ${view === 'both' ? 'Light & Dark side by side' : view + ' mode'} · 32 SVG cards (16 light + 16 dark)`;
+      document.getElementById('status').textContent = `Showing ${view === 'both' ? 'Light & Dark side by side' : view + ' mode'} · 36 SVG cards (18 light + 18 dark)`;
     }
 
     document.getElementById('btn-light').addEventListener('click', () => setView('light'));

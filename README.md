@@ -8,9 +8,17 @@
 
 <p align="center">
   <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/scene-runner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/scene-runner-light.svg" />
+  <img alt="Stage 01 — Endless Runner pixel game scene" src="profile/cards/scene-runner-light.svg" width="100%" />
+</picture>
+</p>
+
+<p align="center">
+  <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg" />
-  <img alt="About GONIE as git log" src="profile/cards/about-light.svg" width="100%" />
+  <img alt="About GONIE as quest log" src="profile/cards/about-light.svg" width="100%" />
 </picture>
 </p>
 
@@ -18,7 +26,7 @@
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-light.svg" />
-  <img alt="Tech stack and tools" src="profile/cards/stack-light.svg" width="100%" />
+  <img alt="Equipped tech stack loadout" src="profile/cards/stack-light.svg" width="100%" />
 </picture>
 </p>
 
@@ -26,13 +34,13 @@
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg" />
-  <img alt="GitHub stats towers" src="profile/cards/stats-light.svg" width="49%" />
+  <img alt="Player stats towers" src="profile/cards/stats-light.svg" width="49%" />
 </picture>
   &nbsp;
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" />
-  <img alt="Top languages grid" src="profile/cards/languages-light.svg" width="49%" />
+  <img alt="Skill matrix languages grid" src="profile/cards/languages-light.svg" width="49%" />
 </picture>
 </p>
 
@@ -40,7 +48,15 @@
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg" />
-  <img alt="GitHub contribution calendar and streaks" src="profile/cards/streak-light.svg" width="100%" />
+  <img alt="Combo streak and contribution calendar" src="profile/cards/streak-light.svg" width="100%" />
+</picture>
+</p>
+
+<p align="center">
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/scene-boss-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/scene-boss-light.svg" />
+  <img alt="Stage 02 — Space Shooter Boss Fight pixel game scene" src="profile/cards/scene-boss-light.svg" width="100%" />
 </picture>
 </p>
 
@@ -48,7 +64,7 @@
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-heading-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-heading-light.svg" />
-  <img alt="Pinned projects heading" src="profile/cards/projects-heading-light.svg" width="100%" />
+  <img alt="Select cartridge — pinned projects" src="profile/cards/projects-heading-light.svg" width="100%" />
 </picture>
 </p>
 
