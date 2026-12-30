@@ -23,6 +23,11 @@
       0%, 100% { opacity: 0.25; }
       20%, 38% { opacity: 1; }
     }
+    .lk-cap { animation: lkPress 4s ease-in-out infinite; }
+    @keyframes lkPress {
+      0%, 16%, 42%, 100% { transform: translateY(0); }
+      22%, 34% { transform: translateY(1.8px); }
+    }
   
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -46,17 +51,19 @@
   
     <!-- Keycap bevel plate -->
     <rect x="10" y="13" width="276" height="90" rx="10" fill="#232329"/>
-    <rect x="10" y="9" width="276" height="90" rx="10" fill="#111114" stroke="#3D3D47" stroke-width="1"/>
+    <g class="lk-cap anim-visible" style="animation-delay:1.80s">
+      <rect x="10" y="9" width="276" height="90" rx="10" fill="#111114" stroke="#3D3D47" stroke-width="1"/>
 
-    <!-- Icon socket -->
-    <rect x="24" y="30" width="44" height="48" rx="8" fill="#09090B" stroke="#232329" stroke-width="1"/>
-    <g transform="translate(34, 42) scale(1.0000)"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#F5F5F7"/></g>
+      <!-- Icon socket -->
+      <rect x="24" y="30" width="44" height="48" rx="8" fill="#09090B" stroke="#232329" stroke-width="1"/>
+      <g transform="translate(34, 42) scale(1.0000)"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#F5F5F7"/></g>
 
-    <text x="82" y="49" font-size="16.5" font-weight="700" class="fg">YouTube</text>
-    <text x="82" y="69" font-size="11.5" class="muted">@Coonie-chilling</text>
+      <text x="82" y="49" font-size="16.5" font-weight="700" class="fg">YouTube</text>
+      <text x="82" y="69" font-size="11.5" class="muted">@Coonie-chilling</text>
 
-    <!-- Signal-red sequential LED -->
-    <rect class="lk-led anim-visible" x="266" y="22" width="6" height="6" rx="1.2" fill="#E11D2E" style="animation-delay:1.80s"/>
-    <text x="272" y="90" text-anchor="end" font-size="13" font-weight="700" class="muted">↗</text>
+      <!-- Signal-red sequential LED -->
+      <rect class="lk-led anim-visible" x="266" y="22" width="6" height="6" rx="1.2" fill="#E11D2E" style="animation-delay:1.80s"/>
+      <text x="272" y="90" text-anchor="end" font-size="13" font-weight="700" class="muted">↗</text>
+    </g>
   
 </svg>

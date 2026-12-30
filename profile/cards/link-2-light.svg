@@ -23,6 +23,11 @@
       0%, 100% { opacity: 0.25; }
       20%, 38% { opacity: 1; }
     }
+    .lk-cap { animation: lkPress 4s ease-in-out infinite; }
+    @keyframes lkPress {
+      0%, 16%, 42%, 100% { transform: translateY(0); }
+      22%, 34% { transform: translateY(1.8px); }
+    }
   
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -46,17 +51,19 @@
   
     <!-- Keycap bevel plate -->
     <rect x="10" y="13" width="276" height="90" rx="10" fill="#D8D8D2"/>
-    <rect x="10" y="9" width="276" height="90" rx="10" fill="#EFEFEC" stroke="#18181D" stroke-width="1"/>
+    <g class="lk-cap anim-visible" style="animation-delay:0.90s">
+      <rect x="10" y="9" width="276" height="90" rx="10" fill="#EFEFEC" stroke="#18181D" stroke-width="1"/>
 
-    <!-- Icon socket -->
-    <rect x="24" y="30" width="44" height="48" rx="8" fill="#F7F7F5" stroke="#D8D8D2" stroke-width="1"/>
-    <g transform="translate(34, 42) scale(1.0000)" style="color:#0B0B0D"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.8" cy="8.2" r="1.1" fill="currentColor"/><path d="M7.8 11v6M11.8 17v-6M11.8 13.2a2.5 2.5 0 0 1 4.9.8V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+      <!-- Icon socket -->
+      <rect x="24" y="30" width="44" height="48" rx="8" fill="#F7F7F5" stroke="#D8D8D2" stroke-width="1"/>
+      <g transform="translate(34, 42) scale(1.0000)" style="color:#0B0B0D"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.8" cy="8.2" r="1.1" fill="currentColor"/><path d="M7.8 11v6M11.8 17v-6M11.8 13.2a2.5 2.5 0 0 1 4.9.8V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
 
-    <text x="82" y="49" font-size="16.5" font-weight="700" class="fg">LinkedIn</text>
-    <text x="82" y="69" font-size="11.5" class="muted">Luu Cong Hoang Nam</text>
+      <text x="82" y="49" font-size="16.5" font-weight="700" class="fg">LinkedIn</text>
+      <text x="82" y="69" font-size="11.5" class="muted">Luu Cong Hoang Nam</text>
 
-    <!-- Signal-red sequential LED -->
-    <rect class="lk-led anim-visible" x="266" y="22" width="6" height="6" rx="1.2" fill="#D91424" style="animation-delay:0.90s"/>
-    <text x="272" y="90" text-anchor="end" font-size="13" font-weight="700" class="muted">↗</text>
+      <!-- Signal-red sequential LED -->
+      <rect class="lk-led anim-visible" x="266" y="22" width="6" height="6" rx="1.2" fill="#D91424" style="animation-delay:0.90s"/>
+      <text x="272" y="90" text-anchor="end" font-size="13" font-weight="700" class="muted">↗</text>
+    </g>
   
 </svg>

@@ -394,6 +394,7 @@ async function renderHeaderCard(config, palette, mode, avatarGrid) {
   const nameLitRects = [];
   const glitchRects = [];
 
+  let bgIdx = 0;
   for (let r = 0; r < gridRows; r++) {
     for (let c = 0; c < gridCols; c++) {
       const isLit = namePixels.has(`${c},${r}`);
@@ -414,9 +415,25 @@ async function renderHeaderCard(config, palette, mode, avatarGrid) {
           `<rect x="${(Number(x) + 2.5).toFixed(1)}" y="${y}" width="${pxSize}" height="${pxSize}" rx="3" fill="${palette.accent}"/>`
         );
       } else {
-        nameBgRects.push(
-          `<rect x="${x}" y="${y}" width="${pxSize}" height="${pxSize}" rx="3" fill="${bgColor}" opacity="${bgLevel === 0 ? '0.45' : '0.32'}"/>`
-        );
+        const isRedBlip = bgIdx === 19 || bgIdx === 187;
+        const isTwinkle = !isRedBlip && (bgIdx % 11 === 3);
+        if (isRedBlip) {
+          const delay = bgIdx === 19 ? '0.6s' : '2.4s';
+          nameBgRects.push(
+            `<rect class="bg-blip" x="${x}" y="${y}" width="${pxSize}" height="${pxSize}" rx="3" fill="${palette.accent}" opacity="0.35" style="animation-delay:${delay}"/>`
+          );
+        } else if (isTwinkle) {
+          const dur = (3.5 + (bgIdx % 6) * 0.5).toFixed(1);
+          const delay = ((bgIdx % 7) * 0.45).toFixed(2);
+          nameBgRects.push(
+            `<rect class="bg-twinkle" x="${x}" y="${y}" width="${pxSize}" height="${pxSize}" rx="3" fill="${palette.squares[2]}" opacity="0.4" style="animation-duration:${dur}s; animation-delay:${delay}s"/>`
+          );
+        } else {
+          nameBgRects.push(
+            `<rect x="${x}" y="${y}" width="${pxSize}" height="${pxSize}" rx="3" fill="${bgColor}" opacity="${bgLevel === 0 ? '0.45' : '0.32'}"/>`
+          );
+        }
+        bgIdx += 1;
       }
     }
   }
@@ -439,6 +456,9 @@ async function renderHeaderCard(config, palette, mode, avatarGrid) {
     .join('');
 
   const sheenW = 140;
+  const railW = width - 42 - nameX0;
+  const lockCx = avatarX0 + avatarW * 0.54;
+  const lockCy = avatarY0 + avatarH * 0.44;
   const defs = `
     <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="${palette.bg}" stop-opacity="0"/>
@@ -451,11 +471,20 @@ async function renderHeaderCard(config, palette, mode, avatarGrid) {
       <stop offset="88%" stop-color="${palette.accent}" stop-opacity="0.9"/>
       <stop offset="100%" stop-color="${palette.accent}" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="sparkGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${palette.accent}" stop-opacity="0"/>
+      <stop offset="45%" stop-color="${palette.text}" stop-opacity="0.85"/>
+      <stop offset="80%" stop-color="${palette.accent}" stop-opacity="1"/>
+      <stop offset="100%" stop-color="${palette.accent}" stop-opacity="0"/>
+    </linearGradient>
     <clipPath id="avatarClip">
       <rect x="${avatarX0}" y="${avatarY0}" width="${avatarW.toFixed(1)}" height="${avatarH.toFixed(1)}" rx="4"/>
     </clipPath>
     <clipPath id="nameClip">
       <rect x="${nameX0}" y="${nameY0}" width="${nameTotalW.toFixed(1)}" height="${nameTotalH.toFixed(1)}" rx="6"/>
+    </clipPath>
+    <clipPath id="railClip">
+      <rect x="${nameX0}" y="314" width="${railW}" height="4"/>
     </clipPath>
   `;
 
@@ -483,6 +512,29 @@ async function renderHeaderCard(config, palette, mode, avatarGrid) {
       14% { opacity: 1; }
       38% { transform: translateY(${(avatarH + 20).toFixed(1)}px); opacity: 1; }
       41%, 100% { transform: translateY(${(avatarH + 20).toFixed(1)}px); opacity: 0; }
+    }
+    .face-lock {
+      animation: lockSnap 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes lockSnap {
+      0%, 34% { transform: scale(1.35); opacity: 0; }
+      38% { transform: scale(1); opacity: 0.9; }
+      49% { transform: scale(1); opacity: 0.85; }
+      54%, 100% { transform: scale(0.95); opacity: 0; }
+    }
+    .bg-twinkle {
+      animation: bgTwk 4.5s ease-in-out infinite alternate;
+    }
+    @keyframes bgTwk {
+      0% { opacity: 0.22; }
+      100% { opacity: 0.72; }
+    }
+    .bg-blip {
+      animation: bgBlip 3.8s ease-in-out infinite;
+    }
+    @keyframes bgBlip {
+      0%, 100% { opacity: 0.15; }
+      45%, 55% { opacity: 0.85; }
     }
     .nm-lit {
       animation: nmLight 12s ease-in-out infinite both;
@@ -514,6 +566,15 @@ async function renderHeaderCard(config, palette, mode, avatarGrid) {
       44% { transform: translateX(${nameTotalW + sheenW}px); opacity: 0; }
       100% { transform: translateX(${nameTotalW + sheenW}px); opacity: 0; }
     }
+    .rail-spark {
+      animation: sparkZip 6s ease-in-out infinite;
+    }
+    @keyframes sparkZip {
+      0%, 15% { transform: translateX(-48px); opacity: 0; }
+      22% { opacity: 1; }
+      48% { transform: translateX(${railW + 48}px); opacity: 0.9; }
+      52%, 100% { transform: translateX(${railW + 48}px); opacity: 0; }
+    }
     .blink {
       animation: cur 1.1s steps(2, start) infinite;
     }
@@ -541,10 +602,17 @@ async function renderHeaderCard(config, palette, mode, avatarGrid) {
     <text x="${avatarX0 + 14}" y="${avatarY0 - 7.5}" font-size="9.5" font-weight="700" fill="${palette.accent}">${recLabel}</text>
     <text x="${(avatarX0 + avatarW).toFixed(1)}" y="${avatarY0 - 7.5}" text-anchor="end" font-size="9.5" font-weight="700" class="muted">${camLabel}</text>
 
-    <!-- Monochrome 40x40 portrait + red biometric scanline -->
+    <!-- Monochrome 40x40 portrait + red biometric scanline + target lock-on -->
     <g clip-path="url(#avatarClip)">
       ${avatarRects.join('')}
       <rect class="scan-beam transient-fx" opacity="0" x="${avatarX0}" y="${avatarY0}" width="${avatarW.toFixed(1)}" height="14" fill="url(#scanGrad)"/>
+      <g class="face-lock transient-fx" opacity="0" style="transform-origin:${lockCx.toFixed(1)}px ${lockCy.toFixed(1)}px" fill="none" stroke="${palette.accent}" stroke-width="1.4" stroke-linecap="square">
+        <path d="M${(lockCx - 24).toFixed(1)} ${(lockCy - 14).toFixed(1)} V${(lockCy - 24).toFixed(1)} H${(lockCx - 14).toFixed(1)}"/>
+        <path d="M${(lockCx + 14).toFixed(1)} ${(lockCy - 24).toFixed(1)} H${(lockCx + 24).toFixed(1)} V${(lockCy - 14).toFixed(1)}"/>
+        <path d="M${(lockCx - 24).toFixed(1)} ${(lockCy + 14).toFixed(1)} V${(lockCy + 24).toFixed(1)} H${(lockCx - 14).toFixed(1)}"/>
+        <path d="M${(lockCx + 14).toFixed(1)} ${(lockCy + 24).toFixed(1)} H${(lockCx + 24).toFixed(1)} V${(lockCy + 14).toFixed(1)}"/>
+        <path d="M${(lockCx - 6).toFixed(1)} ${lockCy.toFixed(1)} H${(lockCx + 6).toFixed(1)} M${lockCx.toFixed(1)} ${(lockCy - 6).toFixed(1)} V${(lockCy + 6).toFixed(1)}" stroke-width="1"/>
+      </g>
     </g>
 
     <!-- Inner portrait registration ticks -->
@@ -571,6 +639,9 @@ async function renderHeaderCard(config, palette, mode, avatarGrid) {
     <!-- Role & location HUD underneath -->
     <text x="${nameX0}" y="294" font-size="18.5" font-weight="700" class="fg">${escapeXml(role)}</text>
     <line x1="${nameX0}" y1="316" x2="${width - 42}" y2="316" stroke="${palette.border}" stroke-width="1.2"/>
+    <g clip-path="url(#railClip)">
+      <rect class="rail-spark transient-fx" opacity="0" x="${nameX0}" y="315" width="44" height="2.2" fill="url(#sparkGrad)"/>
+    </g>
 
     <g transform="translate(${nameX0}, 352)">
       <rect x="0" y="-14" width="8" height="8" rx="1.5" fill="${palette.accent}"/>
@@ -607,9 +678,11 @@ async function renderAboutCard(config, palette) {
 
   const hudTag = '02 // GIT_LOG';
   const cmdText = '$ git log --graph --oneline --decorate -n 4';
+  const syncLabel = `SYNCED · ${commits.length} COMMITS`;
   const usedChars =
     hudTag +
     cmdText +
+    syncLabel +
     ' (HEAD -> main) *' +
     commits.map((c) => `${c.hash}${c.message}${c.date}`).join('');
   const fontCss = await buildFontFaceCss(usedChars, true);
@@ -686,6 +759,22 @@ async function renderAboutCard(config, palette) {
       0% { transform: scale(1); opacity: 0.9; }
       75%, 100% { transform: scale(2.4); opacity: 0; }
     }
+    .git-pkt {
+      animation: pktTravel 12s ease-in-out infinite;
+    }
+    @keyframes pktTravel {
+      0%, 31% { transform: translateY(0); opacity: 0; }
+      35% { opacity: 1; }
+      54% { transform: translateY(${totalLineLen}px); opacity: 1; }
+      59%, 100% { transform: translateY(${totalLineLen}px); opacity: 0; }
+    }
+    .sync-dot {
+      animation: syncBreath 2.6s ease-in-out infinite;
+    }
+    @keyframes syncBreath {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.95; }
+    }
     .blink {
       animation: cur 1.1s steps(2, start) infinite;
     }
@@ -696,12 +785,15 @@ async function renderAboutCard(config, palette) {
     <text x="42" y="46" font-size="13" font-weight="700" class="muted">${escapeXml(hudTag)}</text>
     <text x="172" y="46" font-size="13.5" font-weight="700" class="fg">${escapeXml(cmdText)}</text>
     <rect class="blink" x="518" y="34" width="7.5" height="14" rx="1.2" fill="${palette.accent}"/>
+    <rect class="sync-dot anim-visible" x="${width - 186}" y="38.5" width="6" height="6" rx="1.2" fill="${palette.squares[3]}"/>
+    <text x="${width - 42}" y="46" text-anchor="end" font-size="11" font-weight="700" class="muted">${escapeXml(syncLabel)}</text>
     <line x1="42" y1="64" x2="${width - 42}" y2="64" stroke="${palette.border}" stroke-width="1.2"/>
 
     <line x1="${lineX}" y1="${startY}" x2="${lineX}" y2="${startY + totalLineLen}" stroke="${palette.border}" stroke-width="2.5" stroke-linecap="round"/>
     <path d="${spurPath}" fill="none" stroke="${palette.border}" stroke-width="2" stroke-linecap="round"/>
     <path class="branch-spur" d="${spurPath}" fill="none" stroke="${palette.borderStrong}" stroke-width="2" stroke-linecap="round"/>
     <line class="branch-line" x1="${lineX}" y1="${startY}" x2="${lineX}" y2="${startY + totalLineLen}" stroke="${palette.text}" stroke-width="2.5" stroke-linecap="round"/>
+    <rect class="git-pkt transient-fx" opacity="0" x="${lineX - 3}" y="${startY - 3}" width="6" height="6" rx="1.5" fill="${palette.accent}" stroke="${palette.text}" stroke-width="0.8"/>
     ${rowsSvg}
   `;
 
@@ -743,12 +835,18 @@ async function renderStackCard(config, palette) {
       const delay = (0.08 + i * 0.075).toFixed(3);
       const cx = x + tileW / 2;
       const isCore = Boolean(item.core);
+      const snakeIdx = row === 0 ? col : (cols - 1 - col) + cols;
+      const scanDelay = (4.1 + snakeIdx * 0.19).toFixed(3);
       const iconSvg = getIconMarkup(item.icon, palette.text, 24, Math.round(cx - 12), y + 15);
       const ledColor = isCore ? palette.accent : palette.squares[2];
       return `<g class="tile anim-visible" style="animation-delay:${delay}s; transform-origin:${cx}px ${y + tileH / 2}px">
         <rect x="${x}" y="${y + 3}" width="${tileW}" height="${tileH}" rx="10" fill="${palette.border}"/>
         <rect x="${x}" y="${y}" width="${tileW}" height="${tileH - 2}" rx="10" fill="${palette.surface}" stroke="${isCore ? palette.borderStrong : palette.border}" stroke-width="1.2"/>
         <rect x="${x + tileW - 14}" y="${y + 8}" width="5.5" height="5.5" rx="1.2" fill="${ledColor}"/>
+        <g class="key-scan transient-fx" opacity="0" style="animation-delay:${scanDelay}s">
+          <rect x="${x + 1}" y="${y + 1}" width="${tileW - 2}" height="${tileH - 4}" rx="9" fill="none" stroke="${isCore ? palette.accent : palette.borderStrong}" stroke-width="1.4"/>
+          <rect x="${x + tileW - 14}" y="${y + 8}" width="5.5" height="5.5" rx="1.2" fill="${palette.accent}"/>
+        </g>
         ${iconSvg}
         <text x="${cx}" y="${y + 61}" text-anchor="middle" font-size="11.5" font-weight="700" class="fg">${escapeXml(item.name)}</text>
       </g>`;
@@ -763,6 +861,14 @@ async function renderStackCard(config, palette) {
       0%, 2% { opacity: 0; transform: translateY(8px) scaleY(0.4); }
       12%, 86% { opacity: 1; transform: translateY(0) scaleY(1); }
       95%, 100% { opacity: 0; transform: translateY(6px) scaleY(0.4); }
+    }
+    .key-scan {
+      animation: keyWave 12s ease-out infinite;
+    }
+    @keyframes keyWave {
+      0%, 2% { opacity: 0; }
+      5% { opacity: 0.95; }
+      12%, 100% { opacity: 0; }
     }
   `;
 
@@ -848,6 +954,12 @@ async function renderStatsCard(data, palette) {
           rects.push(
             `<rect class="blk anim-visible" x="${x}" y="${y}" width="${blockW}" height="${blockH}" rx="2.5" fill="${fill}" style="animation-delay:${delay}s"/>`
           );
+          if (isTop) {
+            const flashDelay = (4.8 + idx * 0.42).toFixed(2);
+            rects.push(
+              `<rect class="peak-flash transient-fx" opacity="0" x="${x}" y="${y}" width="${blockW}" height="${blockH}" rx="2.5" fill="${palette.text}" style="animation-delay:${flashDelay}s"/>`
+            );
+          }
         } else {
           rects.push(
             `<rect x="${x}" y="${y}" width="${blockW}" height="${blockH}" rx="2.5" fill="${palette.squares[0]}" opacity="0.38"/>`
@@ -881,6 +993,23 @@ async function renderStatsCard(data, palette) {
       14%, 86% { opacity: 1; }
       95%, 100% { opacity: 0; }
     }
+    .peak-flash {
+      animation: vuFlash 12s ease-out infinite;
+    }
+    @keyframes vuFlash {
+      0%, 2% { opacity: 0; }
+      5% { opacity: 0.55; }
+      11%, 100% { opacity: 0; }
+    }
+    .stat-scan {
+      animation: rulerScan 12s ease-in-out infinite;
+    }
+    @keyframes rulerScan {
+      0%, 36% { transform: translateX(0); opacity: 0; }
+      40% { opacity: 0.95; }
+      64% { transform: translateX(${chartW - 18}px); opacity: 0.9; }
+      68%, 100% { transform: translateX(${chartW - 18}px); opacity: 0; }
+    }
   `;
 
   const body = `
@@ -889,6 +1018,7 @@ async function renderStatsCard(data, palette) {
     <line x1="32" y1="56" x2="${width - 32}" y2="56" stroke="${palette.border}" stroke-width="1.2"/>
     ${axisSvg}
     ${towers}
+    <rect class="stat-scan transient-fx" opacity="0" x="${x0}" y="${baseY + 2}" width="18" height="2.5" rx="1" fill="${palette.accent}"/>
   `;
 
   return wrapSvg({
@@ -973,15 +1103,30 @@ async function renderLanguagesCard(data, palette) {
         const bx = width - 98 + d * 7;
         return `<rect x="${bx}" y="${y - 8}" width="5" height="5" rx="1" fill="${d < filledDots ? palette.squares[4] : palette.squares[0]}"/>`;
       }).join('');
+      const pingCx = (legendX + 24 + l.name.length * 8.6 + 8).toFixed(1);
+      const pingCy = (y - 4.5).toFixed(1);
       return `<g class="lg-row anim-visible" style="animation-delay:${delay}s">
         <rect x="${legendX}" y="${y - 12}" width="14" height="14" rx="3" fill="${l.fill}"${isPrimary ? ` stroke="${palette.accent}" stroke-width="1.2"` : ''}/>
         <text x="${legendX + 24}" y="${y}" font-size="13.5" font-weight="700" class="fg">${escapeXml(l.name)}</text>
-        ${isPrimary ? `<circle cx="${legendX + 24 + l.name.length * 8.6 + 8}" cy="${y - 4.5}" r="2.6" fill="${palette.accent}"/>` : ''}
+        ${isPrimary ? `<circle class="lang-ping transient-fx" opacity="0" cx="${pingCx}" cy="${pingCy}" r="2.6" fill="none" stroke="${palette.accent}" stroke-width="1.2" style="transform-origin:${pingCx}px ${pingCy}px"/><circle cx="${pingCx}" cy="${pingCy}" r="2.6" fill="${palette.accent}"/>` : ''}
         ${miniBar}
         <text x="${width - 34}" y="${y}" text-anchor="end" font-size="13" font-weight="700" class="muted">${l.pct}%</text>
       </g>`;
     })
     .join('');
+
+  const gridTotalW = (10 * step - gap).toFixed(1);
+  const gridTotalH = (10 * step - gap).toFixed(1);
+  const defs = `
+    <linearGradient id="waffleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${palette.text}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${palette.text}" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="${palette.text}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="waffleClip">
+      <rect x="${gx0}" y="${gy0}" width="${gridTotalW}" height="${gridTotalH}" rx="4"/>
+    </clipPath>
+  `;
 
   const extraCss = `
     .lg-px {
@@ -1000,6 +1145,22 @@ async function renderLanguagesCard(data, palette) {
       12%, 86% { opacity: 1; transform: translateX(0); }
       95%, 100% { opacity: 0; transform: translateX(4px); }
     }
+    .waffle-sweep {
+      animation: wafSweep 12s ease-in-out infinite;
+    }
+    @keyframes wafSweep {
+      0%, 35% { transform: translate(-110px, -40px) skewX(-22deg); opacity: 0; }
+      40% { opacity: 0.9; }
+      52% { transform: translate(310px, -40px) skewX(-22deg); opacity: 0.8; }
+      55%, 100% { transform: translate(310px, -40px) skewX(-22deg); opacity: 0; }
+    }
+    .lang-ping {
+      animation: lPing 3s ease-out infinite;
+    }
+    @keyframes lPing {
+      0% { transform: scale(1); opacity: 0.85; }
+      75%, 100% { transform: scale(2.8); opacity: 0; }
+    }
   `;
 
   const body = `
@@ -1007,6 +1168,9 @@ async function renderLanguagesCard(data, palette) {
     ${data.isSample ? sampleBadge(width - 120, 27, palette) : `<text x="${width - 32}" y="42" text-anchor="end" font-size="11.5" class="muted">1 sq = 1%</text>`}
     <line x1="32" y1="56" x2="${width - 32}" y2="56" stroke="${palette.border}" stroke-width="1.2"/>
     ${cells.join('')}
+    <g clip-path="url(#waffleClip)">
+      <rect class="waffle-sweep transient-fx" opacity="0" x="${gx0}" y="${gy0 - 10}" width="64" height="${(Number(gridTotalH) + 30).toFixed(1)}" fill="url(#waffleGrad)"/>
+    </g>
     ${legendSvg}
   `;
 
@@ -1017,6 +1181,7 @@ async function renderLanguagesCard(data, palette) {
     palette,
     fontCss,
     extraCss,
+    defs,
     body,
   });
 }
@@ -1056,10 +1221,12 @@ async function renderStreakCard(data, palette) {
       const baseFill = palette.squares[day.level] || palette.squares[0];
       if (inLongest) {
         const delay = (0.35 + streakDayIdx * 0.08).toFixed(2);
+        const sparkDelay = (5.2 + streakDayIdx * 0.14).toFixed(2);
         streakDayIdx += 1;
         rects.push(
           `<rect x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${baseFill}"/>` +
-          `<rect class="stk-hl anim-visible" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${palette.accent}" stroke="${palette.text}" stroke-width="0.9" style="animation-delay:${delay}s"/>`
+          `<rect class="stk-hl anim-visible" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${palette.accent}" stroke="${palette.text}" stroke-width="0.9" style="animation-delay:${delay}s"/>` +
+          `<rect class="stk-spark transient-fx" opacity="0" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${palette.text}" style="animation-delay:${sparkDelay}s"/>`
         );
       } else {
         const delay = (0.02 + w * 0.015).toFixed(3);
@@ -1097,6 +1264,21 @@ async function renderStreakCard(data, palette) {
       18%, 86% { opacity: 1; }
       95%, 100% { opacity: 0; }
     }
+    .stk-spark {
+      animation: stkCombo 12s ease-out infinite;
+    }
+    @keyframes stkCombo {
+      0%, 1% { opacity: 0; }
+      3% { opacity: 0.72; }
+      9%, 100% { opacity: 0; }
+    }
+    .stk-badge-pulse {
+      animation: stkBeat 2.4s ease-in-out infinite;
+    }
+    @keyframes stkBeat {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.72; }
+    }
   `;
 
   const body = `
@@ -1124,7 +1306,7 @@ async function renderStreakCard(data, palette) {
     <text x="${statX}" y="194" font-size="18" font-weight="700" class="fg">${current.length} days</text>
     <text x="${statX + 104}" y="194" font-size="12" class="muted">${escapeXml(curRange)}</text>
 
-    <rect x="${statX}" y="216" width="7" height="7" rx="1.5" fill="${palette.accent}"/>
+    <rect class="stk-badge-pulse anim-visible" x="${statX}" y="216" width="7" height="7" rx="1.5" fill="${palette.accent}" style="transform-origin:${statX + 3.5}px 219.5px"/>
     <text x="${statX + 14}" y="224" font-size="11" font-weight="700" fill="${palette.accent}">LONGEST STREAK</text>
     <text x="${statX}" y="248" font-size="18" font-weight="700" fill="${palette.accent}">${longest.length} days</text>
     <text x="${statX + 104}" y="248" font-size="12" class="muted">${escapeXml(longRange)}</text>
@@ -1220,6 +1402,18 @@ async function renderProjectCard(project, index, palette) {
       14%, 86% { opacity: 1; }
       95%, 100% { opacity: 0.25; }
     }
+    .pj-eq { animation: pjWave 2.8s ease-in-out infinite; }
+    @keyframes pjWave {
+      0%, 100% { opacity: 0.3; }
+      40% { opacity: 1; }
+    }
+    .card-sheen { animation: cSheen 12s ease-in-out infinite; }
+    @keyframes cSheen {
+      0%, 28% { transform: translateX(-140px) skewX(-20deg); opacity: 0; }
+      34% { opacity: 1; }
+      46% { transform: translateX(${width + 140}px) skewX(-20deg); opacity: 0.85; }
+      50%, 100% { transform: translateX(${width + 140}px) skewX(-20deg); opacity: 0; }
+    }
     .pj-pip { animation: pipPulse 2.2s ease-in-out infinite; }
     @keyframes pipPulse {
       0%, 100% { opacity: 1; }
@@ -1241,7 +1435,7 @@ async function renderProjectCard(project, index, palette) {
   const monoSquares = [0, 1, 2]
     .map(
       (i) =>
-        `<rect class="pj-bar anim-visible" x="${108 + i * 13}" y="27" width="9" height="9" rx="2" fill="${palette.squares[1 + i]}" style="animation-delay:${(index * 0.12 + i * 0.08).toFixed(2)}s"/>`
+        `<rect class="pj-eq anim-visible" x="${108 + i * 13}" y="27" width="9" height="9" rx="2" fill="${palette.squares[1 + i]}" style="animation-delay:${(index * 0.25 + i * 0.22).toFixed(2)}s"/>`
     )
     .join('');
 
@@ -1249,7 +1443,18 @@ async function renderProjectCard(project, index, palette) {
   const isAccentLang = String(project.language || '').toUpperCase() === 'C#';
   const langDotColor = isAccentLang ? palette.accent : palette.squares[3];
 
+  const defs = `
+    <linearGradient id="projSheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${palette.text}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${palette.text}" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="${palette.text}" stop-opacity="0"/>
+    </linearGradient>
+  `;
+
   const body = `
+    <g clip-path="url(#cardClip)">
+      <rect class="card-sheen transient-fx" opacity="0" x="0" y="-10" width="90" height="${height + 20}" fill="url(#projSheenGrad)" style="animation-delay:${(index * 0.8).toFixed(2)}s"/>
+    </g>
     <rect x="32" y="21" width="66" height="20" rx="4" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
     <text x="65" y="34.5" text-anchor="middle" font-size="9.5" font-weight="700" class="muted">${serial}</text>
     ${monoSquares}
@@ -1275,6 +1480,7 @@ async function renderProjectCard(project, index, palette) {
     palette,
     fontCss,
     extraCss,
+    defs,
     body,
   });
 }
@@ -1293,23 +1499,30 @@ async function renderLinkCard(link, index, palette) {
       0%, 100% { opacity: 0.25; }
       20%, 38% { opacity: 1; }
     }
+    .lk-cap { animation: lkPress 4s ease-in-out infinite; }
+    @keyframes lkPress {
+      0%, 16%, 42%, 100% { transform: translateY(0); }
+      22%, 34% { transform: translateY(1.8px); }
+    }
   `;
 
   const body = `
     <!-- Keycap bevel plate -->
     <rect x="10" y="13" width="${width - 20}" height="${height - 22}" rx="10" fill="${palette.border}"/>
-    <rect x="10" y="9" width="${width - 20}" height="${height - 22}" rx="10" fill="${palette.surface}" stroke="${palette.borderStrong}" stroke-width="1"/>
+    <g class="lk-cap anim-visible" style="animation-delay:${(index * 0.9).toFixed(2)}s">
+      <rect x="10" y="9" width="${width - 20}" height="${height - 22}" rx="10" fill="${palette.surface}" stroke="${palette.borderStrong}" stroke-width="1"/>
 
-    <!-- Icon socket -->
-    <rect x="24" y="30" width="44" height="48" rx="8" fill="${palette.bg}" stroke="${palette.border}" stroke-width="1"/>
-    ${iconSvg}
+      <!-- Icon socket -->
+      <rect x="24" y="30" width="44" height="48" rx="8" fill="${palette.bg}" stroke="${palette.border}" stroke-width="1"/>
+      ${iconSvg}
 
-    <text x="82" y="49" font-size="16.5" font-weight="700" class="fg">${escapeXml(link.label)}</text>
-    <text x="82" y="69" font-size="11.5" class="muted">${escapeXml(link.handle || '')}</text>
+      <text x="82" y="49" font-size="16.5" font-weight="700" class="fg">${escapeXml(link.label)}</text>
+      <text x="82" y="69" font-size="11.5" class="muted">${escapeXml(link.handle || '')}</text>
 
-    <!-- Signal-red sequential LED -->
-    <rect class="lk-led anim-visible" x="${width - 30}" y="22" width="6" height="6" rx="1.2" fill="${palette.accent}" style="animation-delay:${(index * 0.9).toFixed(2)}s"/>
-    <text x="${width - 24}" y="${height - 22}" text-anchor="end" font-size="13" font-weight="700" class="muted">↗</text>
+      <!-- Signal-red sequential LED -->
+      <rect class="lk-led anim-visible" x="${width - 30}" y="22" width="6" height="6" rx="1.2" fill="${palette.accent}" style="animation-delay:${(index * 0.9).toFixed(2)}s"/>
+      <text x="${width - 24}" y="${height - 22}" text-anchor="end" font-size="13" font-weight="700" class="muted">↗</text>
+    </g>
   `;
 
   return wrapSvg({
@@ -1348,6 +1561,17 @@ async function renderFooterCard(palette) {
   }).join('');
 
   const travelX = (count - 1) * step;
+  const barTotalW = count * step - gap;
+  const defs = `
+    <linearGradient id="ftSheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${palette.text}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="${palette.text}" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="${palette.text}" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ftBarClip">
+      <rect x="${startX}" y="${y}" width="${barTotalW}" height="${sq}" rx="3"/>
+    </clipPath>
+  `;
   const extraCss = `
     .ft-px { animation: ftFill 12s ease-out infinite both; }
     @keyframes ftFill {
@@ -1362,11 +1586,24 @@ async function renderFooterCard(palette) {
       20% { transform: translateX(${travelX}px); opacity: 1; }
       24%, 100% { transform: translateX(${travelX}px); opacity: 0; }
     }
+    .ft-sheen { animation: ftSweep 12s ease-in-out infinite; }
+    @keyframes ftSweep {
+      0%, 51% { transform: translateX(-80px); opacity: 0; }
+      56% { opacity: 0.9; }
+      66% { transform: translateX(${barTotalW + 80}px); opacity: 0.85; }
+      69%, 100% { transform: translateX(${barTotalW + 80}px); opacity: 0; }
+    }
     .ft-done { animation: ftText 12s ease-out infinite both; }
     @keyframes ftText {
       0%, 18% { opacity: 0; }
       25%, 86% { opacity: 1; }
       95%, 100% { opacity: 0; }
+    }
+    .ft-ring { animation: ftPing 3s ease-out infinite; }
+    @keyframes ftPing {
+      0%, 25% { transform: scale(1); opacity: 0; }
+      35% { opacity: 0.75; }
+      85%, 100% { transform: scale(1.9); opacity: 0; }
     }
   `;
 
@@ -1374,8 +1611,12 @@ async function renderFooterCard(palette) {
     <text x="42" y="51" font-size="14.5" font-weight="700" fill="${palette.accent}">$</text>
     <text x="58" y="51" font-size="14.5" font-weight="700" class="fg">${escapeXml(cmd)}</text>
     ${bar}
+    <g clip-path="url(#ftBarClip)">
+      <rect class="ft-sheen transient-fx" opacity="0" x="${startX}" y="${y}" width="60" height="${sq}" fill="url(#ftSheenGrad)"/>
+    </g>
     <rect class="ft-head transient-fx" opacity="0" x="${startX}" y="${y}" width="${sq}" height="${sq}" rx="3" fill="${palette.accent}"/>
     <g class="ft-done anim-visible">
+      <rect class="ft-ring transient-fx" opacity="0" x="${width - 238}" y="38" width="16" height="16" rx="3" fill="none" stroke="${palette.accent}" stroke-width="1.3" style="transform-origin:${width - 230}px 46px"/>
       <rect x="${width - 238}" y="38" width="16" height="16" rx="3" fill="${palette.accent}"/>
       <path d="M${width - 234} 46 l3 3 l5.5 -6" fill="none" stroke="${palette.bg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       <text x="${width - 42}" y="51" text-anchor="end" font-size="14" font-weight="700" class="fg">${escapeXml(right)}</text>
@@ -1389,6 +1630,7 @@ async function renderFooterCard(palette) {
     palette,
     fontCss,
     extraCss,
+    defs,
     body,
   });
 }
