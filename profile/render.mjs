@@ -285,58 +285,28 @@ function isDarkPalette(palette) {
 
 function recessedWell(x, y, w, h, _rx, palette, isDark, withScanlines = false) {
   const shadeStroke = isDark ? '#000000' : '#9C9C94';
-  const shadeOpacity = isDark ? '0.72' : '0.38';
-  const rimOpacity = isDark ? '0.12' : '0.85';
+  const shadeOpacity = isDark ? '0.62' : '0.32';
+  const rimOpacity = isDark ? '0.1' : '0.78';
   return `<g>
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#recessGrad)" stroke="${palette.borderStrong}" stroke-width="2"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#recessGrad)" stroke="${palette.border}" stroke-width="1"/>
     ${withScanlines ? `<rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${h - 2}" fill="url(#crtScanlines)" opacity="0.9"/>` : ''}
-    <path d="M${x + 1.5} ${y + 1.5} H${x + w - 1.5} M${x + 1.5} ${y + 1.5} V${y + h - 1.5}" fill="none" stroke="${shadeStroke}" stroke-width="2" stroke-opacity="${shadeOpacity}" stroke-linecap="square"/>
-    <path d="M${x + 1.5} ${y + h - 1.2} H${x + w - 1.5} M${x + w - 1.2} ${y + 1.5} V${y + h - 1.5}" fill="none" stroke="${palette.rimLight}" stroke-width="1" stroke-opacity="${rimOpacity}" stroke-linecap="square"/>
+    <path d="M${x + 1} ${y + 1} H${x + w - 1} M${x + 1} ${y + 1} V${y + h - 1}" fill="none" stroke="${shadeStroke}" stroke-width="1.5" stroke-opacity="${shadeOpacity}" stroke-linecap="square"/>
+    <path d="M${x + 1} ${y + h - 0.8} H${x + w - 1} M${x + w - 0.8} ${y + 1} V${y + h - 1}" fill="none" stroke="${palette.rimLight}" stroke-width="1" stroke-opacity="${rimOpacity}" stroke-linecap="square"/>
   </g>`;
 }
 
-function cornerScrews(width, height, palette, isDark) {
-  if (height < 180) return '';
-  const pts = [
-    [22, 22],
-    [width - 28, 22],
-    [22, height - 28],
-    [width - 28, height - 28],
-  ];
-  const shadow = isDark ? '#000000' : '#8C8C84';
-  const rimOp = isDark ? '0.18' : '0.85';
-  return `<g>${pts
-    .map(
-      ([sx, sy]) =>
-        `<rect x="${sx}" y="${sy}" width="6" height="6" fill="${palette.recess}" stroke="${shadow}" stroke-opacity="${isDark ? '0.6' : '0.35'}" stroke-width="0.9"/>` +
-        `<path d="M${sx + 0.5} ${sy + 5.5} H${sx + 5.5} V${sy + 0.5}" fill="none" stroke="${palette.rimLight}" stroke-opacity="${rimOp}" stroke-width="0.8"/>` +
-        `<line x1="${sx + 1.5}" y1="${sy + 3}" x2="${sx + 4.5}" y2="${sy + 3}" stroke="${palette.borderStrong}" stroke-width="1"/>`
-    )
-    .join('')}</g>`;
-}
-
-function pixelCornerCaps(width, height, palette) {
-  const showRed = width >= 600 && height >= 180;
-  return `<g>
-    <rect x="0" y="0" width="9" height="9" fill="${palette.borderStrong}"/>
-    <rect x="${width - 13}" y="0" width="9" height="9" fill="${showRed ? palette.accent : palette.borderStrong}"/>
-    <rect x="0" y="${height - 13}" width="9" height="9" fill="${palette.borderStrong}"/>
-    <rect x="${width - 13}" y="${height - 13}" width="9" height="9" fill="${palette.borderStrong}"/>
-    ${width >= 600 ? `<rect x="20" y="0" width="18" height="4" fill="${palette.borderStrong}"/><rect x="42" y="0" width="8" height="4" fill="${palette.borderStrong}"/>` : ''}
-  </g>`;
-}
-
-function wrapSvg({ width, height, title, palette, fontCss, extraCss, body, defs = '' }) {
+function wrapSvg({ width, height, title, palette, borderColor = null, fontCss, extraCss, body, defs = '' }) {
   const isDark = isDarkPalette(palette);
-  const topRimOp = isDark ? '0.18' : '0.92';
+  const topRimOp = isDark ? '0.14' : '0.85';
   const scanOp = isDark ? '0.11' : '0.045';
   const scanFill = isDark ? '#000000' : '#18181D';
+  const strokeCol = borderColor || palette.borderStrong;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(title)}">
   <title>${escapeXml(title)}</title>
   <defs>
     <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <rect x="9" y="9" width="2" height="2" fill="${palette.border}" opacity="0.55"/>
+      <rect x="9" y="9" width="1.5" height="1.5" fill="${palette.border}" opacity="0.5"/>
     </pattern>
     <pattern id="crtScanlines" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="4" height="1" fill="${scanFill}" opacity="${scanOp}"/>
@@ -355,14 +325,14 @@ function wrapSvg({ width, height, title, palette, fontCss, extraCss, body, defs 
       <stop offset="100%" stop-color="${palette.bg}"/>
     </linearGradient>
     <clipPath id="cardClip">
-      <rect x="2" y="2" width="${width - 8}" height="${height - 8}"/>
+      <rect x="2.5" y="2.5" width="${width - 5}" height="${height - 5}"/>
     </clipPath>
     ${defs}
   </defs>
   <style>
     ${fontCss}
     text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .card-bg { fill: url(#cardDepthGrad); stroke: ${palette.borderStrong}; stroke-width: 2.6; }
+    .card-bg { fill: url(#cardDepthGrad); stroke: ${strokeCol}; stroke-width: 2.5; }
     .fg { fill: ${palette.text}; }
     .muted { fill: ${palette.textSecondary}; }
     .accent { fill: ${palette.accent}; }
@@ -378,13 +348,9 @@ function wrapSvg({ width, height, title, palette, fontCss, extraCss, body, defs 
       .branch-spur { stroke-dashoffset: 0 !important; }
     }
   </style>
-  <rect x="5" y="5" width="${width - 6}" height="${height - 6}" fill="${palette.recess}" stroke="${palette.border}" stroke-width="1"/>
-  <rect class="card-bg" x="1.5" y="1.5" width="${width - 6}" height="${height - 6}"/>
-  <line x1="3" y1="3.2" x2="${width - 6}" y2="3.2" stroke="${palette.rimLight}" stroke-opacity="${topRimOp}" stroke-width="1.2" stroke-linecap="square"/>
-  <rect x="2" y="2" width="${width - 8}" height="${height - 8}" fill="url(#dotGrid)" clip-path="url(#cardClip)"/>
-  ${cornerReticles(width - 4, height - 4, palette.borderStrong)}
-  ${cornerScrews(width, height, palette, isDark)}
-  ${pixelCornerCaps(width, height, palette)}
+  <rect class="card-bg" x="1.25" y="1.25" width="${width - 2.5}" height="${height - 2.5}"/>
+  <line x1="3" y1="3" x2="${width - 3}" y2="3" stroke="${palette.rimLight}" stroke-opacity="${topRimOp}" stroke-width="1" stroke-linecap="square"/>
+  <rect x="2.5" y="2.5" width="${width - 5}" height="${height - 5}" fill="url(#dotGrid)" clip-path="url(#cardClip)"/>
   ${body}
 </svg>
 `;
@@ -398,8 +364,8 @@ function sampleBadge(x, y, palette) {
   </g>`;
 }
 
-// Compute 40x40 avatar matrix in 6 monochrome shades (1..6), transparent/empty (0),
-// and surgical red glow accents ('R') for eyes & ember clasp
+// Pixel-exact avatar matrix preserving multi-shade crimson red ('R1'..'R4'),
+// glowing eyes ('E'), true-value monochrome shades (1..6), and empty cells (0)
 async function buildAvatarMatrix(avatarPath) {
   const meta = await sharp(avatarPath).metadata();
   let srcBuf = await fs.readFile(avatarPath);
@@ -423,78 +389,77 @@ async function buildAvatarMatrix(avatarPath) {
     }
   }
 
-  const useNearest = Math.max(w, h) <= 160;
-  const kernel = useNearest ? 'nearest' : 'lanczos3';
-  const fitMode = meta.hasAlpha ? 'contain' : 'cover';
-
-  let resized = pipe.resize(38, 38, {
-    fit: fitMode,
-    position: meta.hasAlpha ? 'centre' : 'attention',
-    kernel,
-    background: { r: 0, g: 0, b: 0, alpha: 0 },
-  });
-  if (!useNearest) resized = resized.sharpen({ sigma: 0.6 });
-
-  const { data } = await resized
+  // Cap at 48x48 nearest-neighbor + 1px transparent pad = 50x50 crisp pixel grid
+  const innerSize = Math.max(w, h) <= 52 ? Math.max(w, h) : 48;
+  const gridSize = innerSize + 2;
+  const { data } = await pipe
+    .resize(innerSize, innerSize, {
+      fit: 'contain',
+      position: 'centre',
+      kernel: 'nearest',
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
+    })
     .extend({ top: 1, bottom: 1, left: 1, right: 1, background: { r: 0, g: 0, b: 0, alpha: 0 } })
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  const lums = [];
-  const rawPixels = [];
-  let redCount = 0;
-
-  for (let i = 0; i < 40 * 40; i++) {
-    const r = data[i * 4];
-    const g = data[i * 4 + 1];
-    const b = data[i * 4 + 2];
-    const a = data[i * 4 + 3];
-    const isOpaque = a >= 80;
-    const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-    // Hot glowing eyes / ember clasp or vivid pure crimson only (keep hood monochrome!)
-    const isWarmGlow = isOpaque && lum >= 178 && r >= 220 && r > b * 1.35;
-    const isCrimson = isOpaque && r > 150 && r > g * 1.85 && r > b * 1.85 && (r - Math.max(g, b)) > 70;
-    const isRed = isWarmGlow || isCrimson;
-    if (isRed) redCount += 1;
-    if (isOpaque && !isRed) lums.push(lum);
-    rawPixels.push({ isOpaque, isRed, lum });
-  }
-
-  lums.sort((x, y) => x - y);
-  const pLow = lums.length ? lums[Math.floor(lums.length * 0.05)] : 0;
-  const pHigh = lums.length ? lums[Math.floor(lums.length * 0.95)] : 255;
-  const span = Math.max(24, pHigh - pLow);
-
   const grid = [];
-  for (let r = 0; r < 40; r++) {
+  let redCount = 0;
+  let eyeCount = 0;
+
+  for (let r = 0; r < gridSize; r++) {
     const row = [];
-    for (let c = 0; c < 40; c++) {
-      const p = rawPixels[r * 40 + c];
-      if (!p.isOpaque) {
+    for (let c = 0; c < gridSize; c++) {
+      const i = (r * gridSize + c) * 4;
+      const R = data[i];
+      const G = data[i + 1];
+      const B = data[i + 2];
+      const A = data[i + 3];
+      if (A < 80) {
         row.push(0);
-      } else if (p.isRed) {
-        row.push('R');
-      } else {
-        const norm = Math.max(0, Math.min(1, (p.lum - pLow) / span));
-        const lvl = Math.min(6, Math.max(1, 1 + Math.floor(norm * 6)));
-        row.push(lvl);
+        continue;
       }
+      const lum = 0.299 * R + 0.587 * G + 0.114 * B;
+      // Bright glowing eyes inside the void face
+      if (lum >= 188 && R >= 210 && G >= 145) {
+        row.push('E');
+        eyeCount += 1;
+        continue;
+      }
+      // Multi-shade crimson/red hood & cloak pixels preserved faithfully
+      if (R > 68 && R > G * 1.38 && R > B * 1.28 && (R - Math.max(G, B)) > 22) {
+        if (R < 118) row.push('R1');
+        else if (R < 162) row.push('R2');
+        else if (R < 205) row.push('R3');
+        else row.push('R4');
+        redCount += 1;
+        continue;
+      }
+      // True-value monochrome shades (1 = deepest black, 6 = bright silver/white)
+      if (lum < 26) row.push(1);
+      else if (lum < 58) row.push(2);
+      else if (lum < 102) row.push(3);
+      else if (lum < 150) row.push(4);
+      else if (lum < 200) row.push(5);
+      else row.push(6);
     }
     grid.push(row);
   }
-  console.log(`Avatar matrix ready: ${meta.width}x${meta.height}, alpha=${Boolean(meta.hasAlpha)}, red_accents=${redCount}`);
-  return grid;
+  console.log(`Avatar matrix ready: ${meta.width}x${meta.height} -> ${gridSize}x${gridSize} (trimmed ${w}x${h}), red=${redCount}, eyes=${eyeCount}`);
+  return { size: gridSize, grid };
 }
 
 // 1. Header Card (1280x420) — Title Screen / Player Select HUD + Chunky Arcade GONIE
-async function renderHeaderCard(config, data, palette, mode, avatarGrid) {
+async function renderHeaderCard(config, data, palette, mode, avatarData) {
   const width = 1280;
   const height = 420;
   const shortName = String(config.shortName || config.username || 'DEV').toUpperCase().slice(0, 8);
   const role = config.role || '';
   const location = config.location || '';
   const handle = `P1 // @${config.username}`;
-  const camLabel = 'CAM_01 · P1';
+  const gridSize = avatarData.size;
+  const avatarGrid = avatarData.grid;
+  const camLabel = `CAM_01 · ${gridSize}x${gridSize}`;
   const recLabel = 'REC';
   const hiScore = String(data?.stats?.commits ?? 0).padStart(4, '0');
   const statusLine = `HI-SCORE ${hiScore} · ${location.toUpperCase()}`;
@@ -506,30 +471,36 @@ async function renderHeaderCard(config, data, palette, mode, avatarGrid) {
   const usedChars = `${shortName}${role}${location}${handle}${camLabel}${recLabel}${statusLine}${pressStartText}${siteLabel}${promptText}0123456789/._-—·&`;
   const fontCss = await buildFontFaceCss(usedChars, true);
 
-  // Left: 40x40 monochrome rounded-square face mosaic
-  const cell = 6.7;
-  const gap = 1.5;
-  const step = cell + gap;
-  const avatarW = 40 * step - gap;
-  const avatarH = 40 * step - gap;
-  const avatarX0 = 44;
+  // Left: pixel-exact square CRT mosaic preserving multi-shade crimson red
+  const step = 328 / gridSize;
+  const gap = Math.max(0.85, Number((step * 0.14).toFixed(2)));
+  const cell = Number((step - gap).toFixed(2));
+  const avatarW = gridSize * step - gap;
+  const avatarH = gridSize * step - gap;
+  const avatarX0 = 42;
   const avatarY0 = 56;
-  const shades = palette.avatarShades;
-  const avatarRects = [];
 
-  for (let r = 0; r < 40; r++) {
-    for (let c = 0; c < 40; c++) {
+  const crimsonShades = isDark
+    ? { R1: '#6E0A14', R2: '#A6101E', R3: '#E11D2E', R4: '#FF5260' }
+    : { R1: '#6B0A12', R2: '#A3101D', R3: '#D91424', R4: '#E83847' };
+  const monoShades = ['#0B0B0D', '#23232B', '#444450', '#727280', '#B4B4C2', '#F5F5F7'];
+  const eyeFill = isDark ? '#FFF6F0' : '#FFFDF8';
+
+  const avatarRects = [];
+  for (let r = 0; r < gridSize; r++) {
+    for (let c = 0; c < gridSize; c++) {
       const raw = avatarGrid[r][c];
-      const delay = ((r + c) * 0.012).toFixed(3);
+      const delay = ((r + c) * 0.01).toFixed(3);
       const x = (avatarX0 + c * step).toFixed(1);
       const y = (avatarY0 + r * step).toFixed(1);
       if (raw === 0) {
-        avatarRects.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${palette.squares[0]}" opacity="0.42"/>`);
-      } else if (raw === 'R') {
-        avatarRects.push(`<rect class="av-eye anim-visible" x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${palette.accent}" style="animation-delay:${delay}s"/>`);
+        avatarRects.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${palette.squares[0]}" opacity="${isDark ? '0.42' : '0.45'}"/>`);
+      } else if (raw === 'E') {
+        avatarRects.push(`<rect class="av-eye anim-visible" x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${eyeFill}" style="animation-delay:${delay}s"/>`);
+      } else if (typeof raw === 'string' && raw.startsWith('R')) {
+        avatarRects.push(`<rect class="av-px anim-visible" x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${crimsonShades[raw]}" style="animation-delay:${delay}s"/>`);
       } else {
-        const level = mode === 'light' ? 7 - raw : raw;
-        const fill = shades[level];
+        const fill = monoShades[Math.max(0, Math.min(5, raw - 1))];
         avatarRects.push(`<rect class="av-px anim-visible" x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${fill}" style="animation-delay:${delay}s"/>`);
       }
     }
@@ -807,17 +778,13 @@ async function renderHeaderCard(config, data, palette, mode, avatarGrid) {
   const frameH = avatarH + 34;
 
   const body = `
-    <!-- Avatar hardware frame + recessed CRT well -->
-    <rect x="${frameX}" y="${frameY + 2.5}" width="${frameW.toFixed(1)}" height="${frameH.toFixed(1)}" rx="0" fill="${palette.recess}"/>
-    <rect x="${frameX}" y="${frameY}" width="${frameW.toFixed(1)}" height="${frameH.toFixed(1)}" rx="0" fill="url(#keyTopGrad)" stroke="${palette.border}" stroke-width="1.2"/>
-    <line x1="${frameX + 10}" y1="${frameY + 1}" x2="${(frameX + frameW - 10).toFixed(1)}" y2="${frameY + 1}" stroke="${palette.rimLight}" stroke-opacity="${isDark ? '0.16' : '0.88'}" stroke-width="0.9"/>
-    <rect x="${avatarX0 - 2}" y="${avatarY0 - 18}" width="40" height="14" rx="0" fill="${palette.recess}" stroke="${palette.border}" stroke-width="0.8"/>
-    <rect class="rec-dot" x="${avatarX0 + 3}" y="${avatarY0 - 14}" width="6" height="6" fill="${palette.accent}"/>
-    <text x="${avatarX0 + 13}" y="${avatarY0 - 7.5}" font-size="9" font-weight="700" fill="${palette.accent}">${recLabel}</text>
-    <text x="${(avatarX0 + avatarW).toFixed(1)}" y="${avatarY0 - 7.5}" text-anchor="end" font-size="9.5" font-weight="700" class="muted">${camLabel}</text>
+    <!-- Clean recessed avatar CRT well -->
+    <rect x="${avatarX0 - 2}" y="${avatarY0 - 20}" width="40" height="14" fill="${palette.recess}" stroke="${palette.border}" stroke-width="0.9"/>
+    <rect class="rec-dot" x="${avatarX0 + 3}" y="${avatarY0 - 16}" width="6" height="6" fill="${palette.accent}"/>
+    <text x="${avatarX0 + 13}" y="${avatarY0 - 9.5}" font-size="9" font-weight="700" fill="${palette.accent}">${recLabel}</text>
+    <text x="${(avatarX0 + avatarW).toFixed(1)}" y="${avatarY0 - 9.5}" text-anchor="end" font-size="9.5" font-weight="700" class="muted">${camLabel}</text>
 
-    <!-- Recessed monochrome 40x40 portrait CRT well + scanlines + red laser + lock-on -->
-    ${recessedWell(avatarX0 - 3, avatarY0 - 3, Number((avatarW + 6).toFixed(1)), Number((avatarH + 6).toFixed(1)), 5, palette, isDark, false)}
+    ${recessedWell(avatarX0 - 3, avatarY0 - 3, Number((avatarW + 6).toFixed(1)), Number((avatarH + 6).toFixed(1)), 0, palette, isDark, false)}
     <g clip-path="url(#avatarClip)">
       ${avatarRects.join('')}
       <rect x="${avatarX0}" y="${avatarY0}" width="${avatarW.toFixed(1)}" height="${avatarH.toFixed(1)}" fill="url(#crtScanlines)" opacity="0.65"/>
@@ -1751,7 +1718,7 @@ async function renderProjectCard(project, index, palette) {
   });
 }
 
-// 8. Link Button Card — Hardware Keycap Silhouette (296x112)
+// 8. Link Button Card — Clean Single-Frame Arcade Button (296x112)
 async function renderLinkCard(link, index, palette) {
   const width = 296;
   const height = 112;
@@ -1761,7 +1728,7 @@ async function renderLinkCard(link, index, palette) {
 
   const isDark = isDarkPalette(palette);
   const isSiteSpotlight = index === 3 || String(link.label || '').toLowerCase() === 'website';
-  const iconSvg = getIconMarkup(link.icon, isSiteSpotlight ? palette.accent : palette.text, 24, 34, 42);
+  const iconSvg = getIconMarkup(link.icon, isSiteSpotlight ? palette.accent : palette.text, 24, 32, 44);
   const extraCss = `
     .lk-led { animation: lkSeq 4s ease-in-out infinite; }
     @keyframes lkSeq {
@@ -1771,34 +1738,29 @@ async function renderLinkCard(link, index, palette) {
     .lk-cap { animation: lkPress 4s ease-in-out infinite; }
     @keyframes lkPress {
       0%, 16%, 42%, 100% { transform: translateY(0); }
-      22%, 34% { transform: translateY(1.8px); }
+      22%, 34% { transform: translateY(1.5px); }
     }
     .portal-ring { animation: pRing 2.6s ease-out infinite; }
     @keyframes pRing {
       0% { transform: scale(1); opacity: 0.75; }
-      75%, 100% { transform: scale(1.22); opacity: 0; }
+      75%, 100% { transform: scale(1.18); opacity: 0; }
     }
   `;
 
   const body = `
-    <!-- Sculpted brutalist keycap base wall -->
-    <rect x="12" y="14" width="${width - 24}" height="${height - 22}" fill="${palette.recess}" stroke="${palette.borderStrong}" stroke-width="1.6"/>
     <g class="lk-cap anim-visible" style="animation-delay:${(index * 0.9).toFixed(2)}s">
-      <rect x="10" y="9" width="${width - 24}" height="${height - 22}" fill="url(#keyTopGrad)" stroke="${isSiteSpotlight ? palette.accent : palette.borderStrong}" stroke-width="2"/>
-      <line x1="12" y1="10.5" x2="${width - 16}" y2="10.5" stroke="${palette.rimLight}" stroke-opacity="${isDark ? '0.2' : '0.92'}" stroke-width="1"/>
-
-      <!-- Recessed icon socket -->
-      ${isSiteSpotlight ? `<rect class="portal-ring transient-fx" opacity="0" x="22" y="28" width="48" height="52" rx="0" fill="none" stroke="${palette.accent}" stroke-width="1.2" style="transform-origin:46px 54px"/>` : ''}
-      ${recessedWell(24, 30, 44, 48, 8, palette, isDark, false)}
+      <!-- Subtle recessed icon socket -->
+      ${isSiteSpotlight ? `<rect class="portal-ring transient-fx" opacity="0" x="16" y="26" width="56" height="60" fill="none" stroke="${palette.accent}" stroke-width="1.2" style="transform-origin:44px 56px"/>` : ''}
+      ${recessedWell(18, 28, 52, 56, 0, palette, isDark, false)}
       ${iconSvg}
 
-      <text x="82" y="49" font-size="16.5" font-weight="700" class="fg">${escapeXml(link.label)}</text>
-      <text x="82" y="69" font-size="11.5" font-weight="${isSiteSpotlight ? '700' : '400'}" fill="${isSiteSpotlight ? palette.accent : palette.textSecondary}">${escapeXml(link.handle || '')}</text>
+      <text x="84" y="49" font-size="17" font-weight="700" class="fg">${escapeXml(link.label)}</text>
+      <text x="84" y="70" font-size="11.5" font-weight="${isSiteSpotlight ? '700' : '400'}" fill="${isSiteSpotlight ? palette.accent : palette.textSecondary}">${escapeXml(link.handle || '')}</text>
 
       <!-- Arcade button tag + signal-red sequential LED -->
-      <text x="${width - 36}" y="28.5" text-anchor="end" font-size="9.5" font-weight="700" class="muted">[${padKey}]</text>
-      <rect class="lk-led anim-visible" x="${width - 30}" y="22" width="6" height="6" rx="0" fill="${palette.accent}" style="animation-delay:${(index * 0.9).toFixed(2)}s"/>
-      <text x="${width - 24}" y="${height - 22}" text-anchor="end" font-size="13" font-weight="700" class="muted">↗</text>
+      <text x="${width - 30}" y="26.5" text-anchor="end" font-size="9.5" font-weight="700" class="muted">[${padKey}]</text>
+      <rect class="lk-led anim-visible" x="${width - 24}" y="20" width="6" height="6" fill="${palette.accent}" style="animation-delay:${(index * 0.9).toFixed(2)}s"/>
+      <text x="${width - 18}" y="${height - 16}" text-anchor="end" font-size="13" font-weight="700" fill="${isSiteSpotlight ? palette.accent : palette.textSecondary}">↗</text>
     </g>
   `;
 
@@ -1807,6 +1769,7 @@ async function renderLinkCard(link, index, palette) {
     height,
     title: link.label,
     palette,
+    borderColor: isSiteSpotlight ? palette.accent : palette.borderStrong,
     fontCss,
     extraCss,
     body,
@@ -1896,12 +1859,10 @@ async function renderFooterCard(palette) {
     </g>
     <rect class="ft-head transient-fx" opacity="0" x="${startX}" y="${y}" width="${sq}" height="${sq}" rx="0" fill="${palette.accent}"/>
     <g class="ft-done anim-visible">
-      <rect class="ft-ring transient-fx" opacity="0" x="${width - 310}" y="38" width="16" height="16" rx="0" fill="none" stroke="${palette.accent}" stroke-width="1.3" style="transform-origin:${width - 302}px 46px"/>
-      <rect x="${width - 309}" y="40" width="16" height="16" rx="0" fill="${palette.recess}"/>
-      <rect x="${width - 310}" y="38" width="16" height="16" rx="0" fill="${palette.accent}"/>
-      <path d="M${width - 306} 46 l3 3 l5.5 -6" fill="none" stroke="${palette.bg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="${width - 286}" y="51" font-size="12.5" font-weight="700" class="muted">${escapeXml(saveTag)}</text>
-      <text x="${width - 42}" y="51" text-anchor="end" font-size="14" font-weight="700" class="fg">${escapeXml(right)}</text>
+      <rect class="ft-ring transient-fx" opacity="0" x="${width - 292}" y="38" width="16" height="16" fill="none" stroke="${palette.accent}" stroke-width="1.3" style="transform-origin:${width - 284}px 46px"/>
+      <rect x="${width - 292}" y="38" width="16" height="16" fill="${palette.accent}"/>
+      <path d="M${width - 288} 46 l3 3 l5.5 -6" fill="none" stroke="${palette.bg}" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+      <text x="${width - 34}" y="51" text-anchor="end" font-size="13.5" font-weight="700"><tspan fill="${palette.textSecondary}">SAVE OK · </tspan><tspan fill="${palette.text}">${escapeXml(right)}</tspan></text>
     </g>
   `;
 
@@ -2344,7 +2305,7 @@ async function renderBossSceneCard(palette) {
   });
 }
 
-// Action Button Card — Brutalist Arcade Command Bar (296x72)
+// Action Button Card — Clean Single-Frame Arcade Button (296x72)
 async function renderActionCard(action, index, palette) {
   const width = 296;
   const height = 72;
@@ -2354,7 +2315,6 @@ async function renderActionCard(action, index, palette) {
   const labelText = String(action.label || '');
   const usedChars = `${keyText}${tagText}${labelText}[]↗`;
   const fontCss = await buildFontFaceCss(usedChars, true);
-  const isDark = isDarkPalette(palette);
 
   const extraCss = `
     .ac-pip { animation: acPulse 2.4s steps(2, start) infinite; }
@@ -2362,24 +2322,20 @@ async function renderActionCard(action, index, palette) {
     .ac-cap { animation: acPress 5s ease-in-out infinite; }
     @keyframes acPress {
       0%, 14%, 36%, 100% { transform: translateY(0); }
-      20%, 30% { transform: translateY(2px); }
+      20%, 30% { transform: translateY(1.5px); }
     }
   `;
 
   const body = `
-    <rect x="10" y="12" width="${width - 22}" height="${height - 22}" fill="${palette.recess}" stroke="${palette.border}" stroke-width="1"/>
+    <rect x="2.5" y="2.5" width="6" height="${height - 5}" fill="${isAccent ? palette.accent : palette.borderStrong}"/>
     <g class="ac-cap anim-visible" style="animation-delay:${(index * 1.1).toFixed(2)}s">
-      <rect x="8" y="8" width="${width - 22}" height="${height - 22}" fill="url(#keyTopGrad)" stroke="${isAccent ? palette.accent : palette.borderStrong}" stroke-width="2"/>
-      ${isAccent ? `<rect x="8" y="8" width="6" height="${height - 22}" fill="${palette.accent}"/>` : `<rect x="8" y="8" width="5" height="${height - 22}" fill="${palette.borderStrong}"/>`}
-      <line x1="16" y1="9.5" x2="${width - 16}" y2="9.5" stroke="${palette.rimLight}" stroke-opacity="${isDark ? '0.18' : '0.9'}" stroke-width="1"/>
+      <rect x="20" y="22" width="52" height="28" fill="${isAccent ? palette.accent : palette.recess}" stroke="${isAccent ? palette.accent : palette.borderStrong}" stroke-width="1.5"/>
+      <text x="46" y="40" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isAccent ? '#FFFFFF' : palette.text}">${escapeXml(tagText)}</text>
 
-      <rect x="22" y="19" width="52" height="28" fill="${isAccent ? palette.accent : palette.recess}" stroke="${isAccent ? palette.accent : palette.borderStrong}" stroke-width="1.5"/>
-      <text x="48" y="37" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isAccent ? '#FFFFFF' : palette.text}">${escapeXml(tagText)}</text>
+      <text x="84" y="41" font-size="14" font-weight="700" class="fg">${escapeXml(labelText)}</text>
 
-      <text x="86" y="38" font-size="14" font-weight="700" class="fg">${escapeXml(labelText)}</text>
-
-      <rect class="ac-pip" x="${width - 36}" y="16" width="6" height="6" fill="${isAccent ? palette.accent : palette.squares[3]}" style="animation-delay:${(index * 0.45).toFixed(2)}s"/>
-      <text x="${width - 24}" y="44" text-anchor="end" font-size="13" font-weight="700" fill="${isAccent ? palette.accent : palette.textSecondary}">↗</text>
+      <rect class="ac-pip" x="${width - 24}" y="14" width="6" height="6" fill="${isAccent ? palette.accent : palette.squares[3]}" style="animation-delay:${(index * 0.45).toFixed(2)}s"/>
+      <text x="${width - 16}" y="54" text-anchor="end" font-size="13" font-weight="700" fill="${isAccent ? palette.accent : palette.textSecondary}">↗</text>
     </g>
   `;
 
@@ -2388,39 +2344,57 @@ async function renderActionCard(action, index, palette) {
     height,
     title: `${tagText} — ${labelText}`,
     palette,
+    borderColor: isAccent ? palette.accent : palette.borderStrong,
     fontCss,
     extraCss,
     body,
   });
 }
 
-// Drawer Toggle Card — Native <details><summary> Secret Archive Bar (1280x62)
-async function renderDrawerToggleCard(palette) {
+// Drawer Toggle Card — state: 'closed' (▼) | 'open' (▲) | 'toggle' (▲/▼ for GitHub README)
+async function renderDrawerToggleCard(palette, state = 'toggle') {
   const width = 1280;
   const height = 62;
-  const left = '[ + ] SECRET ARCHIVE // MORE GAMES & INTERACTIVE QUESTS';
-  const right = 'CLICK TO EXPAND';
+  const left =
+    state === 'open'
+      ? '[ - ] SECRET ARCHIVE // MORE GAMES & INTERACTIVE QUESTS'
+      : state === 'closed'
+      ? '[ + ] SECRET ARCHIVE // MORE GAMES & INTERACTIVE QUESTS'
+      : '[ +/- ] SECRET ARCHIVE // MORE GAMES & INTERACTIVE QUESTS';
+  const right =
+    state === 'open'
+      ? 'CLICK TO COLLAPSE'
+      : state === 'closed'
+      ? 'CLICK TO EXPAND'
+      : 'TOGGLE ARCHIVE';
   const fontCss = await buildFontFaceCss(left + right, true);
 
   const extraCss = `
     .dr-pip { animation: drBlink 1.8s steps(2, start) infinite; }
     @keyframes drBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0.25; } }
     .dr-arr { animation: drBounce 2s ease-in-out infinite; }
-    @keyframes drBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2.5px); } }
+    @keyframes drBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(${state === 'open' ? '-2.5px' : '2.5px'}); } }
   `;
 
+  const arrowSvg =
+    state === 'open'
+      ? `<polygon class="dr-arr" points="${width - 54},35 ${width - 42},35 ${width - 48},27" fill="${palette.accent}"/>`
+      : state === 'closed'
+      ? `<polygon class="dr-arr" points="${width - 54},27 ${width - 42},27 ${width - 48},35" fill="${palette.accent}"/>`
+      : `<polygon points="${width - 53},29 ${width - 43},29 ${width - 48},23" fill="${palette.accent}"/><polygon points="${width - 53},33 ${width - 43},33 ${width - 48},39" fill="${palette.accent}"/>`;
+
   const body = `
-    <rect class="dr-pip" x="28" y="25" width="8" height="8" fill="${palette.accent}"/>
-    <text x="46" y="34" font-size="13.5" font-weight="700" class="fg">${escapeXml(left)}</text>
-    <rect x="${width - 220}" y="17" width="186" height="24" fill="${palette.surface}" stroke="${palette.borderStrong}" stroke-width="1.6"/>
-    <text x="${width - 138}" y="33" text-anchor="middle" font-size="11" font-weight="700" class="muted">${escapeXml(right)}</text>
-    <polygon class="dr-arr" points="${width - 56},25 ${width - 44},25 ${width - 50},33" fill="${palette.accent}"/>
+    <rect class="dr-pip" x="26" y="27" width="8" height="8" fill="${palette.accent}"/>
+    <text x="44" y="36" font-size="13.5" font-weight="700" class="fg">${escapeXml(left)}</text>
+    <rect x="${width - 224}" y="19" width="198" height="24" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+    <text x="${width - 138}" y="35" text-anchor="middle" font-size="10.5" font-weight="700" class="muted">${escapeXml(right)}</text>
+    ${arrowSvg}
   `;
 
   return wrapSvg({
     width,
     height,
-    title: 'Expand Secret Game Archive',
+    title: right,
     palette,
     fontCss,
     extraCss,
@@ -2574,7 +2548,9 @@ async function main() {
       ['streak', renderStreakCard(data, palette)],
       ['scene-boss', renderBossSceneCard(palette)],
       ['projects-heading', renderProjectsHeadingCard(palette)],
-      ['drawer-toggle', renderDrawerToggleCard(palette)],
+      ['drawer-toggle', renderDrawerToggleCard(palette, 'toggle')],
+      ['drawer-toggle-closed', renderDrawerToggleCard(palette, 'closed')],
+      ['drawer-toggle-open', renderDrawerToggleCard(palette, 'open')],
       ['footer', renderFooterCard(palette)],
     ];
 

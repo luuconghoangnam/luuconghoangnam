@@ -3,7 +3,7 @@
   <title>LinkedIn</title>
   <defs>
     <pattern id="dotGrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <rect x="9" y="9" width="2" height="2" fill="#232329" opacity="0.55"/>
+      <rect x="9" y="9" width="1.5" height="1.5" fill="#232329" opacity="0.5"/>
     </pattern>
     <pattern id="crtScanlines" width="4" height="4" patternUnits="userSpaceOnUse">
       <rect x="0" y="0" width="4" height="1" fill="#000000" opacity="0.11"/>
@@ -22,14 +22,14 @@
       <stop offset="100%" stop-color="#09090B"/>
     </linearGradient>
     <clipPath id="cardClip">
-      <rect x="2" y="2" width="288" height="104"/>
+      <rect x="2.5" y="2.5" width="291" height="107"/>
     </clipPath>
     
   </defs>
   <style>
     @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url(data:font/woff2;base64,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) format('woff2');}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url(data:font/woff2;base64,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) format('woff2');}
     text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .card-bg { fill: url(#cardDepthGrad); stroke: #3D3D47; stroke-width: 2.6; }
+    .card-bg { fill: url(#cardDepthGrad); stroke: #3D3D47; stroke-width: 2.5; }
     .fg { fill: #F5F5F7; }
     .muted { fill: #8B8B96; }
     .accent { fill: #E11D2E; }
@@ -42,12 +42,12 @@
     .lk-cap { animation: lkPress 4s ease-in-out infinite; }
     @keyframes lkPress {
       0%, 16%, 42%, 100% { transform: translateY(0); }
-      22%, 34% { transform: translateY(1.8px); }
+      22%, 34% { transform: translateY(1.5px); }
     }
     .portal-ring { animation: pRing 2.6s ease-out infinite; }
     @keyframes pRing {
       0% { transform: scale(1); opacity: 0.75; }
-      75%, 100% { transform: scale(1.22); opacity: 0; }
+      75%, 100% { transform: scale(1.18); opacity: 0; }
     }
   
     @media (prefers-reduced-motion: reduce) {
@@ -61,48 +61,28 @@
       .branch-spur { stroke-dashoffset: 0 !important; }
     }
   </style>
-  <rect x="5" y="5" width="290" height="106" fill="#050507" stroke="#232329" stroke-width="1"/>
-  <rect class="card-bg" x="1.5" y="1.5" width="290" height="106"/>
-  <line x1="3" y1="3.2" x2="290" y2="3.2" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2" stroke-linecap="square"/>
-  <rect x="2" y="2" width="288" height="104" fill="url(#dotGrid)" clip-path="url(#cardClip)"/>
-  <g fill="none" stroke="#3D3D47" stroke-width="1.5" stroke-linecap="square">
-    <path d="M12 24 V12 H24"/>
-    <path d="M268 12 H280 V24"/>
-    <path d="M12 84 V96 H24"/>
-    <path d="M268 96 H280 V84"/>
-  </g>
+  <rect class="card-bg" x="1.25" y="1.25" width="293.5" height="109.5"/>
+  <line x1="3" y1="3" x2="293" y2="3" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1" stroke-linecap="square"/>
+  <rect x="2.5" y="2.5" width="291" height="107" fill="url(#dotGrid)" clip-path="url(#cardClip)"/>
   
-  <g>
-    <rect x="0" y="0" width="9" height="9" fill="#3D3D47"/>
-    <rect x="283" y="0" width="9" height="9" fill="#3D3D47"/>
-    <rect x="0" y="99" width="9" height="9" fill="#3D3D47"/>
-    <rect x="283" y="99" width="9" height="9" fill="#3D3D47"/>
-    
-  </g>
-  
-    <!-- Sculpted brutalist keycap base wall -->
-    <rect x="12" y="14" width="272" height="90" fill="#050507" stroke="#3D3D47" stroke-width="1.6"/>
     <g class="lk-cap anim-visible" style="animation-delay:0.90s">
-      <rect x="10" y="9" width="272" height="90" fill="url(#keyTopGrad)" stroke="#3D3D47" stroke-width="2"/>
-      <line x1="12" y1="10.5" x2="280" y2="10.5" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
-
-      <!-- Recessed icon socket -->
+      <!-- Subtle recessed icon socket -->
       
       <g>
-    <rect x="24" y="30" width="44" height="48" fill="url(#recessGrad)" stroke="#3D3D47" stroke-width="2"/>
+    <rect x="18" y="28" width="52" height="56" fill="url(#recessGrad)" stroke="#232329" stroke-width="1"/>
     
-    <path d="M25.5 31.5 H66.5 M25.5 31.5 V76.5" fill="none" stroke="#000000" stroke-width="2" stroke-opacity="0.72" stroke-linecap="square"/>
-    <path d="M25.5 76.8 H66.5 M66.8 31.5 V76.5" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.12" stroke-linecap="square"/>
+    <path d="M19 29 H69 M19 29 V83" fill="none" stroke="#000000" stroke-width="1.5" stroke-opacity="0.62" stroke-linecap="square"/>
+    <path d="M19 83.2 H69 M69.2 29 V83" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.1" stroke-linecap="square"/>
   </g>
-      <g transform="translate(34, 42) scale(1.0000)" style="color:#F5F5F7"><rect x="3" y="3" width="18" height="18" rx="0" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.8" cy="8.2" r="1.1" fill="currentColor"/><path d="M7.8 11v6M11.8 17v-6M11.8 13.2a2.5 2.5 0 0 1 4.9.8V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
+      <g transform="translate(32, 44) scale(1.0000)" style="color:#F5F5F7"><rect x="3" y="3" width="18" height="18" rx="0" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.8" cy="8.2" r="1.1" fill="currentColor"/><path d="M7.8 11v6M11.8 17v-6M11.8 13.2a2.5 2.5 0 0 1 4.9.8V17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></g>
 
-      <text x="82" y="49" font-size="16.5" font-weight="700" class="fg">LinkedIn</text>
-      <text x="82" y="69" font-size="11.5" font-weight="400" fill="#8B8B96">Luu Cong Hoang Nam</text>
+      <text x="84" y="49" font-size="17" font-weight="700" class="fg">LinkedIn</text>
+      <text x="84" y="70" font-size="11.5" font-weight="400" fill="#8B8B96">Luu Cong Hoang Nam</text>
 
       <!-- Arcade button tag + signal-red sequential LED -->
-      <text x="260" y="28.5" text-anchor="end" font-size="9.5" font-weight="700" class="muted">[B]</text>
-      <rect class="lk-led anim-visible" x="266" y="22" width="6" height="6" rx="0" fill="#E11D2E" style="animation-delay:0.90s"/>
-      <text x="272" y="90" text-anchor="end" font-size="13" font-weight="700" class="muted">↗</text>
+      <text x="266" y="26.5" text-anchor="end" font-size="9.5" font-weight="700" class="muted">[B]</text>
+      <rect class="lk-led anim-visible" x="272" y="20" width="6" height="6" fill="#E11D2E" style="animation-delay:0.90s"/>
+      <text x="278" y="96" text-anchor="end" font-size="13" font-weight="700" fill="#8B8B96">↗</text>
     </g>
   
 </svg>

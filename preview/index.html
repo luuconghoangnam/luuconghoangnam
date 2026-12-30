@@ -72,10 +72,9 @@
     .readme-box {
       max-width: 960px;
       margin: 0 auto;
-      padding: 32px;
+      padding: 28px;
       background: var(--surface);
-      border: 2.5px solid var(--border);
-      box-shadow: 6px 6px 0 var(--recess);
+      border: 2px solid var(--border);
     }
     .readme-inner {
       max-width: 896px;
@@ -98,6 +97,8 @@
     details { width: 100%; }
     summary { list-style: none; cursor: pointer; }
     summary::-webkit-details-marker { display: none; }
+    details[open] .toggle-closed { display: none; }
+    details:not([open]) .toggle-open { display: none; }
     .archive-panel {
       margin-top: 10px;
       padding: 16px;
@@ -129,8 +130,7 @@
     }
     .pane {
       padding: 20px;
-      border: 2.5px solid var(--border);
-      box-shadow: 5px 5px 0 var(--recess);
+      border: 2px solid var(--border);
     }
     .pane.light { background: #f7f7f5; color: #0b0b0d; }
     .pane.dark { background: #09090b; color: #f5f5f7; }
@@ -229,7 +229,10 @@
           ${SOCIAL_LINKS.map((u, i) => `<a class="w-23" href="${u}" target="_blank"><img class="w-100" src="${card('link-' + (i + 1))}" alt="Link ${i + 1}" /></a>`).join('')}
         </div>
         <details>
-          <summary><img class="w-100" src="${card('drawer-toggle')}" alt="Expand Secret Archive" /></summary>
+          <summary>
+            <img class="w-100 toggle-closed" src="${card('drawer-toggle-closed')}" alt="Click to expand Secret Archive" />
+            <img class="w-100 toggle-open" src="${card('drawer-toggle-open')}" alt="Click to collapse Secret Archive" />
+          </summary>
           <div class="archive-panel">
             <table>
               <thead><tr><th>Cartridge</th><th>Stack</th><th>Description</th></tr></thead>
@@ -260,7 +263,7 @@
         document.body.setAttribute('data-theme', view);
         mount.innerHTML = `<div class="readme-box"><div class="readme-inner">${buildStackHtml(view)}</div></div>`;
       }
-      document.getElementById('status').textContent = `Showing ${view === 'both' ? 'Light & Dark side by side' : view + ' mode'} · 46 SVG cards (23 light + 23 dark)`;
+      document.getElementById('status').textContent = `Showing ${view === 'both' ? 'Light & Dark side by side' : view + ' mode'} · 50 SVG cards (25 light + 25 dark)`;
     }
 
     document.getElementById('btn-light').addEventListener('click', () => setView('light'));
