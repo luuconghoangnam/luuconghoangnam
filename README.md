@@ -2,7 +2,7 @@
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg" />
-  <img alt="LAMCONG — Game developer building 2D Unity games &amp; cross-platform apps" src="profile/cards/header-light.svg" width="100%" />
+  <img alt="GONIE — Game developer building 2D Unity games &amp; cross-platform apps" src="profile/cards/header-light.svg" width="100%" />
 </picture>
 </p>
 
@@ -10,7 +10,7 @@
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg" />
-  <img alt="About LAMCONG as git log" src="profile/cards/about-light.svg" width="100%" />
+  <img alt="About GONIE as git log" src="profile/cards/about-light.svg" width="100%" />
 </picture>
 </p>
 

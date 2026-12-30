@@ -576,7 +576,7 @@ async function renderHeaderCard(config, palette, mode, avatarGrid) {
       <rect x="0" y="-14" width="8" height="8" rx="1.5" fill="${palette.accent}"/>
       <text x="16" y="-5" font-size="14" font-weight="700" class="fg">${escapeXml(location)}</text>
       <text x="108" y="-5" font-size="14" class="muted">${escapeXml(promptText)}</text>
-      <rect class="blink" x="294" y="-17" width="8" height="15" rx="1.5" fill="${palette.accent}"/>
+      <rect class="blink" x="${108 + Math.round(promptText.length * 8.4) + 10}" y="-17" width="8" height="15" rx="1.5" fill="${palette.accent}"/>
     </g>
 
     <!-- Signal equalizer -->
