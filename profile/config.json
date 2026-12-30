@@ -1,0 +1,121 @@
+{
+  "username": "luuconghoangnam",
+  "shortName": "LAMCONG",
+  "role": "Game developer building 2D Unity games & cross-platform apps",
+  "location": "Vietnam",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "feat: cross-platform tools & OpenCore EFI tuning",
+      "date": "2026-11"
+    },
+    {
+      "message": "chore: exploring Flutter, .NET Core & WebGL builds",
+      "date": "2026-05"
+    },
+    {
+      "message": "release: TheLastRewind — 2D time-rewind action game",
+      "date": "2025-08"
+    },
+    {
+      "message": "init: started building games, web & Android apps",
+      "date": "2022-10"
+    }
+  ],
+  "stack": [
+    { "name": "Unity", "icon": "unity" },
+    { "name": "C#", "icon": "csharp" },
+    { "name": "C++", "icon": "cplusplus" },
+    { "name": "Python", "icon": "python" },
+    { "name": "Java", "icon": "openjdk" },
+    { "name": "Kotlin", "icon": "kotlin" },
+    { "name": "JavaScript", "icon": "javascript" },
+    { "name": "PHP", "icon": "php" },
+    { "name": "HTML5", "icon": "html5" },
+    { "name": "CSS", "icon": "css" },
+    { "name": "Flutter", "icon": "flutter" },
+    { "name": ".NET", "icon": "dotnet" },
+    { "name": "Node.js", "icon": "nodedotjs" },
+    { "name": "MySQL", "icon": "mysql" },
+    { "name": "Git", "icon": "git" },
+    { "name": "Linux", "icon": "linux" }
+  ],
+  "projects": [
+    {
+      "name": "game-TheLastRewind",
+      "url": "https://github.com/luuconghoangnam/game-TheLastRewind",
+      "description": "2D Unity action game with time-rewind mechanics, boss battles, and combat.",
+      "language": "C#",
+      "languageColor": "#178600",
+      "tags": ["Unity", "2D Game", "C#"]
+    },
+    {
+      "name": "drops_Release",
+      "url": "https://github.com/luuconghoangnam/drops_Release",
+      "description": "Cross-platform file transfer app with LAN discovery and global relay.",
+      "language": "Dart",
+      "languageColor": "#00B4AB",
+      "tags": ["Flutter", "Node.js", "Network"]
+    },
+    {
+      "name": "pkg-WallpaperExtractor",
+      "url": "https://github.com/luuconghoangnam/pkg-WallpaperExtractor",
+      "description": "High-performance Wallpaper Engine extractor built with Flutter and .NET Core.",
+      "language": "C#",
+      "languageColor": "#178600",
+      "tags": ["Flutter", ".NET Core", "Desktop"]
+    },
+    {
+      "name": "hckintosh_AMD_MacOS13",
+      "url": "https://github.com/luuconghoangnam/hckintosh_AMD_MacOS13",
+      "description": "OpenCore EFI for AMD Ryzen 7 5700U running macOS Ventura & Sonoma.",
+      "language": "ASL",
+      "languageColor": "#D13B3B",
+      "tags": ["OpenCore", "Hackintosh", "AMD"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "handle": "@luuconghoangnam",
+      "url": "https://github.com/luuconghoangnam",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "Luu Cong Hoang Nam",
+      "url": "https://www.linkedin.com/in/ho%C3%A0ng-nam-l%C6%B0u-c%C3%B4ng-969515248",
+      "icon": "linkedin"
+    },
+    {
+      "label": "YouTube",
+      "handle": "@Coonie-chilling",
+      "url": "https://www.youtube.com/@Coonie-chilling",
+      "icon": "youtube"
+    },
+    {
+      "label": "Website",
+      "handle": "luuconghoangnam.com",
+      "url": "https://www.luuconghoangnam.com/",
+      "icon": "globe"
+    }
+  ],
+  "theme": {
+    "light": {
+      "bg": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "textSecondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "avatarShades": ["#FBF3EC", "#F6D5CE", "#F2A8A0", "#E86E68", "#E1141A", "#B21015", "#6E090D"]
+    },
+    "dark": {
+      "bg": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "textSecondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "avatarShades": ["#140A0B", "#3A0D10", "#6B0E14", "#A41319", "#E1141A", "#F45A58", "#FBCBC6"]
+    }
+  }
+}
