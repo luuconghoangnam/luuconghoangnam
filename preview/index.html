@@ -6,20 +6,20 @@
   <title>GitHub Profile Cards Preview — luuconghoangnam</title>
   <style>
     :root {
-      --page-bg: #f6f8fa;
+      --page-bg: #f7f7f5;
       --surface: #ffffff;
-      --border: #d0d7de;
-      --text: #1f2328;
-      --muted: #656d76;
-      --accent: #e1141a;
+      --border: #d8d8d2;
+      --text: #0b0b0d;
+      --muted: #62626c;
+      --accent: #d91424;
     }
     [data-theme="dark"] {
-      --page-bg: #0d1117;
-      --surface: #0d1117;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #ff5a5e;
+      --page-bg: #09090b;
+      --surface: #09090b;
+      --border: #232329;
+      --text: #f5f5f7;
+      --muted: #8b8b96;
+      --accent: #e11d2e;
     }
     * { box-sizing: border-box; }
     body {
@@ -108,8 +108,8 @@
       border-radius: 12px;
       border: 1px solid var(--border);
     }
-    .pane.light { background: #ffffff; color: #1f2328; }
-    .pane.dark { background: #0d1117; color: #e6edf3; }
+    .pane.light { background: #f7f7f5; color: #0b0b0d; }
+    .pane.dark { background: #09090b; color: #f5f5f7; }
     .pane h2 {
       margin: 0 0 14px;
       font-size: 13px;
@@ -161,7 +161,8 @@
     ];
 
     function buildStackHtml(mode) {
-      const card = (name) => `/profile/cards/${name}-${mode}.svg`;
+      const bust = Date.now();
+      const card = (name) => `/profile/cards/${name}-${mode}.svg?t=${bust}`;
       return `
         <div class="row"><img class="w-100" src="${card('header')}" alt="Header" /></div>
         <div class="row"><img class="w-100" src="${card('about')}" alt="About" /></div>

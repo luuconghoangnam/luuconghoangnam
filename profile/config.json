@@ -23,17 +23,17 @@
     }
   ],
   "stack": [
-    { "name": "Unity", "icon": "unity" },
-    { "name": "C#", "icon": "csharp" },
+    { "name": "Unity", "icon": "unity", "core": true },
+    { "name": "C#", "icon": "csharp", "core": true },
     { "name": "C++", "icon": "cplusplus" },
-    { "name": "Python", "icon": "python" },
+    { "name": "Python", "icon": "python", "core": true },
     { "name": "Java", "icon": "openjdk" },
     { "name": "Kotlin", "icon": "kotlin" },
     { "name": "JavaScript", "icon": "javascript" },
     { "name": "PHP", "icon": "php" },
     { "name": "HTML5", "icon": "html5" },
     { "name": "CSS", "icon": "css" },
-    { "name": "Flutter", "icon": "flutter" },
+    { "name": "Flutter", "icon": "flutter", "core": true },
     { "name": ".NET", "icon": "dotnet" },
     { "name": "Node.js", "icon": "nodedotjs" },
     { "name": "MySQL", "icon": "mysql" },
@@ -102,20 +102,28 @@
   ],
   "theme": {
     "light": {
-      "bg": "#FBF3EC",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "textSecondary": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
-      "avatarShades": ["#FBF3EC", "#F6D5CE", "#F2A8A0", "#E86E68", "#E1141A", "#B21015", "#6E090D"]
+      "bg": "#F7F7F5",
+      "surface": "#EFEFEC",
+      "border": "#D8D8D2",
+      "borderStrong": "#18181D",
+      "text": "#0B0B0D",
+      "textSecondary": "#62626C",
+      "accent": "#D91424",
+      "accentSoft": "#F4D6D9",
+      "squares": ["#E6E6E1", "#C6C6C0", "#8C8C96", "#3E3E47", "#0B0B0D"],
+      "avatarShades": ["#F7F7F5", "#DCDCD7", "#B4B4AE", "#85858E", "#52525C", "#27272E", "#09090B"]
     },
     "dark": {
-      "bg": "#140A0B",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "textSecondary": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
-      "avatarShades": ["#140A0B", "#3A0D10", "#6B0E14", "#A41319", "#E1141A", "#F45A58", "#FBCBC6"]
+      "bg": "#09090B",
+      "surface": "#111114",
+      "border": "#232329",
+      "borderStrong": "#3D3D47",
+      "text": "#F5F5F7",
+      "textSecondary": "#8B8B96",
+      "accent": "#E11D2E",
+      "accentSoft": "#3D0A10",
+      "squares": ["#16161B", "#2D2D36", "#5C5C6B", "#B0B0BE", "#F5F5F7"],
+      "avatarShades": ["#09090B", "#1E1E24", "#3B3B45", "#646472", "#9A9AA8", "#D0D0DC", "#F8F8FA"]
     }
   }
 }
